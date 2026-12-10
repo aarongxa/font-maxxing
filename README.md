@@ -15,10 +15,10 @@
 ![Families](https://img.shields.io/badge/Families-14_Monospace-ff4f17?style=flat-square)
 ![Nerd Fonts](https://img.shields.io/badge/Nerd_Fonts-v3.5.1_Complete-38bdf8?style=flat-square)
 ![Glyphs](https://img.shields.io/badge/Glyphs-11%2C271_per_font-34d399?style=flat-square)
-![Styles](https://img.shields.io/badge/Styles-6_Weights_%26_True_Italics-f59e0b?style=flat-square)
+![Styles](https://img.shields.io/badge/Styles-Up_to_8_Retina%2F4K_Weights-f59e0b?style=flat-square)
 ![License](https://img.shields.io/badge/License-SIL_OFL_1.1-a78bfa?style=flat-square)
 
-*Every font ships with 6 styles (`Regular`, `Medium`, `Bold`, `Italic`, `Medium Italic`, `Bold Italic`), 34–37 programming ligatures (`calt`), `+zero`/`+ss01` zero alternates, zero-gap `[-250, 950]` Box Drawing / Block / Braille / Powerline glyphs, and 11,200+ official Nerd Font icons in both `Nerd Font` and `Nerd Font Mono` (`TTF` + `WOFF2`).*
+*Built for **Retina, 4K, and UHD displays**: all 11 foundry families ship with **8 styles** (`Regular 400`, `Medium 500`, `SemiBold 600`, `Bold 700` × Roman & True Italic) for optional thickness on HiDPI dark-mode terminals, 34–37 programming ligatures (`calt`), `+zero`/`+ss01` zero alternates, zero-gap `[-250, 950]` Box Drawing / Block / Braille / Powerline glyphs, and 11,200+ official Nerd Font icons in both `Nerd Font` and `Nerd Font Mono` (`TTF` + `WOFF2`).*
 
 </div>
 
@@ -40,14 +40,14 @@
 
 | Goal / Workflow | Recommended Font(s) | Why |
 | --- | --- | --- |
-| **Dyslexia & anti-flipping stability** | **Gravhelm Mono** | `1.48×` gravity-weighted bottom bowls & flared baseline stems + anti-mirroring `b/d`, `p/q`, `n/u`, `6/9` |
-| **Single-story open `a` (no `a`/`o`/`e` confusion)** | **Veloflux Mono** | True upright single-story `a`, `1.24×` gentle baseline weight, warm pill-rounded caps |
-| **Reduce visual crowding / eye strain** | **Exospan Mono** | Wide `660u` cell with `84u` side bearings for calm inter-letter breathing room |
-| **Maximum confusable-pair clarity** | **Tachylux Mono** · **Navdeck Mono** | Distinct `1/l/I/|`, `0/O`, `b/d`, `p/q`, `6/9`, wide open apertures & oversized code punctuation |
-| **Dense tmux splits, logs & sidebars** | **Warpwell Mono** (`500u`) · **Carbon Mono** (`540u`) | `+20%` and `+11%` more columns per pane without losing crispness |
-| **Futuristic Sci-Fi HUD terminal** | **Voidframe Mono** (`640u`) | True `45°`-chamfered octagonal bowls, octagonal dots & angled `{ } ( )` |
-| **Arcane slab-serif or editorial coding** | **Runewake Mono** · **Pyrelith Mono** | Architectural slab serifs + diamond dots, or high-contrast `0.73` inktrap editorial |
-| **Classic daily-driver coding mono** | **Jetstream Mono** · **Kestrel Mono** · **Duskloom Mono** · **Emberfen Mono** | JetBrains-faithful geometric, crisp superellipse, cozy pill-rounded, or airy humanist |
+| **Dyslexia & anti-flipping stability** | **Gravhelm Mono** (`650u`) | True `2.25×` pear-shaped heavy-bottom teardrop bowls & flared baseline stems + anti-mirroring `b/d`, `p/q`, `n/u`, `6/9` |
+| **Friendly handwritten marker dyslexia mono** | **Veloflux Mono** (`630u`) | Expressive hand-curved Bezier stems, tilted Venetian `e`, upright single-story `a`, curved `K/k/R/V/v` & rounded marker caps |
+| **Reduce visual crowding + gentle tracking** | **Exospan Mono** (`720u`) | Ultra-spacious `720u` cell (`114u` side bearings) with soft pill-rounded eye-tracking slabs |
+| **Square-screen cockpit HUD / high-silhouette** | **Navdeck Mono** (`660u`) · **Tachylux Mono** (`615u`) | Full Eurostile boxy superellipses across all letters/digits (`102u` strokes) or `492`/`808` high-silhouette hyperlegible (`1.34×` punct) |
+| **Dense tmux splits, logs & sidebars** | **Warpwell Mono** (`470u`) · **Carbon Mono** (`540u`) | `+28%` and `+11%` more columns per pane without losing crispness |
+| **Futuristic Sci-Fi HUD terminal** | **Voidframe Mono** (`650u`) | Low-slung mechanical `45°`-octagonal polygons across every curved letter & digit (`96u` stems) |
+| **Typewriter slab-serif or Didone editorial** | **Runewake Mono** · **Pyrelith Mono** | Bold typewriter slab serifs + teardrop ball terminals, or dramatic `0.48` Didone high-contrast with wedge spurs |
+| **Classic daily-driver coding mono** | **Jetstream Mono** · **Kestrel Mono** · **Duskloom Mono** · **Emberfen Mono** | JetBrains-faithful geometric, crisp superellipse, chunky full-pill circular, or airy `485` x-height circular humanist |
 
 ---
 
@@ -61,28 +61,28 @@
 | [**Jetstream Mono**](fonts/jetstream-mono/README.md) | `600u` | JetBrains-faithful stadium ovals (`k=0.63`), circular dots, parallel-slanted `<= >=`, `9°` italic | Dotted (`+zero` slashed) | `JetstreamMono Nerd Font` |
 | [**Kestrel Mono**](fonts/kestrel-mono/README.md) | `600u` | Crisp geometric superellipse with humanist warmth, tall `550` x-height, `9°` italic | Slashed (`+zero` dotted) | `KestrelMono Nerd Font` |
 
-### 2. Six Unique Sci-Fi & Fantasy Terminal Nerd Fonts
+### 2. Six Unique Sci-Fi & Fantasy Terminal Nerd Fonts *(8 Retina/4K Styles Each)*
 
-| Family | Genre | Cell | Signature Anatomy | Zero Default (`+zero`) | Nerd Font Name |
+| Family | Genre | Cell | Signature Architecture & Thickness (`400`/`600`) | Zero Default (`+zero`) | Nerd Font Name |
 | --- | --- | --- | --- | --- | --- |
-| [**Duskloom Mono**](fonts/duskloom-mono/README.md) | Fantasy / Cozy-Arcane | `600u` | Pill-rounded stroke caps, warm soft curves (`k=0.56`), 6-point rounded `*`, expressive `12°` cursive italic | Dotted (`+zero` slashed) | `DuskloomMono Nerd Font` |
-| [**Runewake Mono**](fonts/runewake-mono/README.md) | Fantasy / Arcane Grimoire | `600u` | Architectural **slab serifs**, faceted diamond dots, double-story `g`, hooked `7`, composed `8°` italic | Barred (`+zero` dotted) | `RunewakeMono Nerd Font` |
-| [**Voidframe Mono**](fonts/voidframe-mono/README.md) | Sci-Fi / Orbital Bridge HUD | `640u` | Wide command-bridge grid, true **`45°`-chamfered octagonal** bowls & digits, octagonal dots, angled `{ } ( )` | Slashed (`+zero` dotted) | `VoidframeMono Nerd Font` |
-| [**Warpwell Mono**](fonts/warpwell-mono/README.md) | Sci-Fi / Deep-Space Condensed | `500u` | Ultra-dense **`+20%` columns** for tmux splits/logs, tall `565` x-height, vertical pill dots, brisk `11°` italic | Dotted (`+zero` slashed) | `WarpwellMono Nerd Font` |
-| [**Pyrelith Mono**](fonts/pyrelith-mono/README.md) | Science-Fantasy / Obsidian Editorial | `620u` | **High-contrast modulated** (`sh/sv = 0.73`), optical inktrap vertex notches, chiseled stem tops, European crossed `7`, lozenge dots | Slashed (`+zero` dotted) | `PyrelithMono Nerd Font` |
-| [**Emberfen Mono**](fonts/emberfen-mono/README.md) | Fantasy / Humanist Lantern | `600u` | Airy humanist (`522` x-height, `768` ascenders), soft ovals (`k=0.54`), diagonal aperture cuts, double-story `g`, `11°` italic | Slashed (`+zero` dotted) | `EmberfenMono Nerd Font` |
+| [**Duskloom Mono**](fonts/duskloom-mono/README.md) | Fantasy / Cozy-Arcane Pill | `610u` | Pure circular bowls, full semicircular pill caps, single-story `a`, expressive `12°` cursive italic (`sv=94/124`) | Dotted (`+zero` slashed) | `DuskloomMono Nerd Font` |
+| [**Runewake Mono**](fonts/runewake-mono/README.md) | Fantasy / Slab Typewriter | `610u` | Prominent typewriter **slab serifs** (`1.45×`), teardrop **ball terminals** on `c/f/r/s/y`, double-story `g`, diamond dots (`sv=80/110`) | Barred (`+zero` dotted) | `RunewakeMono Nerd Font` |
+| [**Voidframe Mono**](fonts/voidframe-mono/README.md) | Sci-Fi / Octagonal HUD | `650u` | Low-slung `692` caps, hard **`45°`-chamfered octagonal** polygons on all curved letters & digits, octagonal dots (`sv=96/128`) | Slashed (`+zero` dotted) | `VoidframeMono Nerd Font` |
+| [**Warpwell Mono**](fonts/warpwell-mono/README.md) | Sci-Fi / Tall Condensed | `470u` | Ultra-dense **`+28%` columns**, soaring `795` caps / `595` x-height, vertical pill dots, brisk `11°` italic (`sv=76/102`) | Dotted (`+zero` slashed) | `WarpwellMono Nerd Font` |
+| [**Pyrelith Mono**](fonts/pyrelith-mono/README.md) | Science-Fantasy / Didone | `620u` | Dramatic **`0.48` Didone high-contrast** (`106u` bold verticals vs. `51u` thin horizontals), sharp wedge spurs, inktraps, crossed `7` (`sv=106/134`) | Slashed (`+zero` dotted) | `PyrelithMono Nerd Font` |
+| [**Emberfen Mono**](fonts/emberfen-mono/README.md) | Fantasy / Airy Humanist | `610u` | Pure circular bowls, low airy **`485` x-height** with soaring `795` ascenders, splayed `M`/`W`, double-story `g`, cursive italic (`sv=90/120`) | Slashed (`+zero` dotted) | `EmberfenMono Nerd Font` |
 
-### 3. Five Readability, Coding & Dyslexia Sci-Fi Nerd Fonts
+### 3. Five Readability, Coding & Dyslexia Sci-Fi Nerd Fonts *(8 Retina/4K Styles Each)*
 
-All five incorporate **anti-mirroring asymmetry** (`b` flat bottom-left anchor vs. `d` top-left flag + curved tail; `p` top-left spur + flat foot vs. `q` rightward upward-flicked tail; `n` top-left spur vs. `u` bottom-right tail; non-rotated straight-leg `9` vs. hooked `6`), tall ascenders (`780–788`), deep descenders (`-245..-250`), extra-wide open `c/e/s/C/G` apertures, and oversized (`1.16–1.20×`) code punctuation `. , : ; ! ?`:
+All five incorporate **anti-mirroring asymmetry** (`b` flat bottom-left anchor vs. `d` top-left flag + curved tail; `p` top-left spur + flat foot vs. `q` rightward upward-flicked tail; `n` top-left spur vs. `u` bottom-right tail; non-rotated straight-leg `9` vs. hooked `6`), tall ascenders (`782–792`), deep descenders (`-240..-252`), wide open `c/e/s/C/G` apertures, and oversized (`1.24–1.32×`) code punctuation `. , : ; ! ?`:
 
-| Family | Focus | Cell | Dyslexia & Hyperlegibility Craft | Zero Default (`+zero`) | Nerd Font Name |
+| Family | Focus | Cell | Dyslexia & Retina/4K Craft (`400`/`600`) | Zero Default (`+zero`) | Nerd Font Name |
 | --- | --- | --- | --- | --- | --- |
-| [**Gravhelm Mono**](fonts/gravhelm-mono/README.md) | Dyslexia Gravity Anchor | `630u` | **`1.48×` bottom-weighted gravity** bowls & flared baseline stems to resist flipping, crossed `7`, `1.18×` punctuation, gentle `8°` italic | Slashed (`+zero` dotted) | `GravhelmMono Nerd Font` |
-| [**Tachylux Mono**](fonts/tachylux-mono/README.md) | Hyperlegible Coding | `620u` | Maximal confusable-pair disambiguation (`b/d`, `p/q`, `1/l/I/\|`, `0/O`, `6/9`), tall `788` ascenders, angled open apertures, hooked `7` | Dotted (`+zero` slashed) | `TachyluxMono Nerd Font` |
-| [**Exospan Mono**](fonts/exospan-mono/README.md) | Anti-Crowding Wide | `660u` | Extra-spacious **`660u` cell** (`84u` side bearings) to reduce visual crowding fatigue, soft pill-rounded terminals, curved `7` | Slashed (`+zero` dotted) | `ExospanMono Nerd Font` |
-| [**Navdeck Mono**](fonts/navdeck-mono/README.md) | Avionics Cockpit Clarity | `640u` | Glass-cockpit glance legibility, subtle `1.18×` baseline grounding, double-story `g`, hooked `7`, `1.20×` punctuation, calm `7°` italic | Barred (`+zero` slashed) | `NavdeckMono Nerd Font` |
-| [**Veloflux Mono**](fonts/veloflux-mono/README.md) | Warm Single-Story Dyslexia | `620u` | True **single-story open `a`** in upright Roman (eliminates `a`/`o`/`e` confusion), `1.24×` gentle baseline weight, pill-rounded warmth | Dotted (`+zero` slashed) | `VelofluxMono Nerd Font` |
+| [**Gravhelm Mono**](fonts/gravhelm-mono/README.md) | Pear Teardrop Gravity | `650u` | True **`2.25×` pear-shaped heavy-bottom gravity** bowls & `1.52×` flared baseline stems (`0.68×` lighter crowns), crossed `7` (`sv=88/116`) | Slashed (`+zero` dotted) | `GravhelmMono Nerd Font` |
+| [**Tachylux Mono**](fonts/tachylux-mono/README.md) | High-Silhouette Hyperlegible | `615u` | Dramatic word-shape contrast (**`492` x-height vs. soaring `808` ascenders**), diamond dots, `55°` open cuts, `1.34×` punct (`sv=96/126`) | Dotted (`+zero` slashed) | `TachyluxMono Nerd Font` |
+| [**Exospan Mono**](fonts/exospan-mono/README.md) | Wide Soft-Slab Anti-Crowding | `720u` | Ultra-spacious **`720u` cell** (`114u` side bearings) with **soft pill-rounded tracking slabs** to guide horizontal eye tracking (`sv=90/120`) | Slashed (`+zero` dotted) | `ExospanMono Nerd Font` |
+| [**Navdeck Mono**](fonts/navdeck-mono/README.md) | Full Square-Screen Avionics | `660u` | **Eurostile/B612 flat-sided boxy geometry across EVERY letter & digit** (`S, s, 2, 3, 5, 6, 9, O, o, 0`), thick `102u` strokes, `585` x-height, `5°` italic (`sv=102/134`) | Barred (`+zero` slashed) | `NavdeckMono Nerd Font` |
+| [**Veloflux Mono**](fonts/veloflux-mono/README.md) | Handwritten Marker Casual | `630u` | Expressive **hand-curved marker stems**, **sloped Venetian `e`**, tilted round bowls, upright **single-story `a`**, curved `K/k/R/V/v` (`sv=94/124`) | Dotted (`+zero` slashed) | `VelofluxMono Nerd Font` |
 
 ---
 
@@ -217,20 +217,21 @@ On macOS, fonts install to `~/Library/Fonts`. On Linux, fonts install to `~/.loc
 ### Ghostty (`~/.config/ghostty/config`)
 ```ini
 font-family = GravhelmMono Nerd Font
+font-style = Medium    # or SemiBold for extra Retina / 4K / UHD crispness
 font-size = 13
 ```
 
 ### WezTerm (`~/.wezterm.lua`)
 ```lua
-config.font = wezterm.font("VoidframeMono Nerd Font")
+config.font = wezterm.font("NavdeckMono Nerd Font", { weight = "Medium" }) -- or "DemiBold"
 config.font_size = 13.0
 ```
 
 ### Kitty (`~/.config/kitty/kitty.conf`)
 ```ini
-font_family      RunewakeMono Nerd Font Regular
+font_family      RunewakeMono Nerd Font Medium
 bold_font        RunewakeMono Nerd Font Bold
-italic_font      RunewakeMono Nerd Font Italic
+italic_font      RunewakeMono Nerd Font Medium Italic
 bold_italic_font RunewakeMono Nerd Font Bold Italic
 ```
 
@@ -238,6 +239,7 @@ bold_italic_font RunewakeMono Nerd Font Bold Italic
 ```json
 {
   "editor.fontFamily": "'TachyluxMono Nerd Font', monospace",
+  "editor.fontWeight": "500",
   "editor.fontLigatures": true,
   "terminal.integrated.fontFamily": "'TachyluxMono Nerd Font'"
 }

@@ -1,14 +1,15 @@
 # Veloflux Mono
 
-**Genre / Aesthetic:** Sci-Fi / Warm Single-Story Dyslexia  
-A friendly, high-readability coding and dyslexia monospace typeface featuring a true single-story open 'a' in upright Roman to eliminate a/o/e confusion, gentle 1.24x bottom gravity weighting, pill-rounded terminals, anti-mirroring b/d/p/q/6/9, and tall 782 ascenders.
+**Genre / Aesthetic:** Sci-Fi / Handwritten Marker Casual  
+A warm, genuinely handwritten casual dyslexia coding typeface inspired by Comic Mono and Shantell Sans: expressive bowed marker stems, softly tilted organic bowls, diagonally sloped Venetian crossbar on 'e', upright single-story 'a', curved K/k/R/V/W/v/w/y, and rounded marker caps.
 
 ## Specifications
 
-- **Cell Grid:** `620 × 1200` on `1000` UPM (`lineGap = 0`, `USE_TYPO_METRICS`)
-- **Vertical Metrics:** `x-height = 532`, `cap-height = 742`, `ascender = 782`, `descender = -248`
-- **Optical Contrast:** `sh / sv = 0.92` (`Regular sv = 82`, `Medium = 98`, `Bold = 123`)
-- **Signature Geometry:** `squircle` bowls, `rounded` terminals, `round_soft` dots, `curved` 7, `single`-story `g`, `9°` true italics
+- **Cell Grid:** `630 × 1200` on `1000` UPM (`lineGap = 0`, `USE_TYPO_METRICS`)
+- **Vertical Metrics:** `x-height = 542`, `cap-height = 745`, `ascender = 788`, `descender = -252`
+- **Retina / 4K / UHD Thickness Ladder (8 Styles):** `Regular` (400, `sv=94`), `Medium` (500, `sv=108`), `SemiBold` (600, `sv=124`), `Bold` (700, `sv=142`), plus true `11°` Italics for all 4 weights
+- **Optical Contrast:** `sh / sv = 0.95` (`bottom_weight = 1.20×`)
+- **Signature Geometry:** `round` bowls, `rounded` terminals, `round_soft` dots, `curved` 7, `single`-story `g`, `11°` true italics
 - **Zero Style:** `dotted` zero default (`+zero` / `+ss01` switches to `slashed`)
 - **Programming Ligatures (`calt`):** 37 monospace cell-preserving ligatures (`->`, `<-`, `=>`, `===`, `!==`, `<=`, `>=`, `|>`, `<|`, `:=`, `::`, `&&`, `||`, `**`, `!!`, `??`, `?.`, `//`, `/*`, `*/`, `<!--`, `...`, and more)
 - **Nerd Fonts v3.5+ Compatible:** Full 11,200+ glyph Nerd Font coverage (Powerline, Powerline Extra, Devicons, Seti-UI, Font Awesome, Material Design Icons, Codicons, Octicons, Weather, Font Logos, IEC Power) in both:

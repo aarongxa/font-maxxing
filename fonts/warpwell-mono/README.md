@@ -1,13 +1,14 @@
 # Warpwell Mono
 
-**Genre / Aesthetic:** Sci-Fi / Deep-Space Condensed  
-An ultra-dense 500-unit condensed terminal and tmux-grid typeface delivering 20% more columns per pane, with tall 565 x-height, vertical stadium bowls, pill dots, dotted zero, and brisk 11-degree starfighter telemetry italics.
+**Genre / Aesthetic:** Sci-Fi / Tall Ultra-Condensed Telemetry  
+An ultra-compact 470-unit condensed terminal and tmux-grid typeface packing 28% more columns per pane, distinguished by soaring 795 caps, tall 595 x-height, crisp Retina-tuned vertical stems, pill dots, and brisk 11-degree telemetry italics.
 
 ## Specifications
 
-- **Cell Grid:** `500 × 1200` on `1000` UPM (`lineGap = 0`, `USE_TYPO_METRICS`)
-- **Vertical Metrics:** `x-height = 565`, `cap-height = 755`, `ascender = 775`, `descender = -225`
-- **Optical Contrast:** `sh / sv = 0.89` (`Regular sv = 72`, `Medium = 86`, `Bold = 108`)
+- **Cell Grid:** `470 × 1200` on `1000` UPM (`lineGap = 0`, `USE_TYPO_METRICS`)
+- **Vertical Metrics:** `x-height = 595`, `cap-height = 795`, `ascender = 815`, `descender = -222`
+- **Retina / 4K / UHD Thickness Ladder (8 Styles):** `Regular` (400, `sv=76`), `Medium` (500, `sv=88`), `SemiBold` (600, `sv=102`), `Bold` (700, `sv=118`), plus true `11°` Italics for all 4 weights
+- **Optical Contrast:** `sh / sv = 0.90` (`bottom_weight = 1.00×`)
 - **Signature Geometry:** `squircle` bowls, `flat` terminals, `pill` dots, `straight` 7, `single`-story `g`, `11°` true italics
 - **Zero Style:** `dotted` zero default (`+zero` / `+ss01` switches to `slashed`)
 - **Programming Ligatures (`calt`):** 37 monospace cell-preserving ligatures (`->`, `<-`, `=>`, `===`, `!==`, `<=`, `>=`, `|>`, `<|`, `:=`, `::`, `&&`, `||`, `**`, `!!`, `??`, `?.`, `//`, `/*`, `*/`, `<!--`, `...`, and more)

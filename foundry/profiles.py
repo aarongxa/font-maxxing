@@ -1,4 +1,8 @@
-"""Design profiles and typographic metrics for 6 unique Sci-Fi / Fantasy terminal fonts."""
+"""Design profiles and Retina/4K/UHD typographic metrics for 11 distinct Sci-Fi, Fantasy & Dyslexia fonts.
+
+Every family ships 8 styles (Regular 400, Medium 500, SemiBold 600, Bold 700 x Roman/Italic)
+for crisp optional thickness tuning on Retina, 4K, and UHD displays.
+"""
 
 from __future__ import annotations
 
@@ -26,36 +30,46 @@ class FontProfile:
     wide_bearing: float
     narrow_bearing: float
 
-    # Optical geometry & stroke contrast
+    # Optical geometry & 4-step Retina/4K thickness ladder
     overshoot: float
     super_k: float
     italic_deg: float
-    sh_ratio: float          # sh / sv optical contrast ratio (0.72 high-contrast .. 0.94 monolinear)
+    sh_ratio: float          # sh / sv contrast (0.46 dramatic Didone .. 0.96 monolinear)
     regular_sv: float        # Regular (400) vertical stem width
     medium_sv: float         # Medium (500) vertical stem width
+    semibold_sv: float       # SemiBold (600) — Retina/4K/UHD dark-mode sweet spot
     bold_sv: float           # Bold (700) vertical stem width
 
-    # Structural design identity axes
-    bowl_style: str          # "squircle" | "octagonal" | "slab" | "chiseled"
+    # Deep structural construction axes (each creates an unmistakable silhouette)
+    bowl_style: str          # "round" | "eurostile" | "octagonal" | "squircle" | "slab" | "chiseled"
     terminal_style: str      # "rounded" | "slab" | "chamfer" | "angled" | "flat" | "chisel"
-    dot_style: str           # "round_soft" | "diamond" | "octagon" | "pill" | "lozenge" | "circle"
+    dot_style: str           # "round_soft" | "diamond" | "octagon" | "pill" | "lozenge" | "circle" | "square"
     zero_default: str        # "dotted" | "barred" | "slashed"
     zero_alt: str            # "slashed" | "dotted"
     g_style: str             # "single" | "double"
     seven_style: str         # "curved" | "hooked" | "crossed" | "straight"
     q_tail_style: str        # "external" | "slash" | "chamfer"
-    m_apex_ratio: float      # height of M inner V apex relative to cap_height (0.08..0.34)
+    m_apex_ratio: float      # height of M inner V apex relative to cap_height
     asterisk_points: int     # 5 or 6
     brace_style: str         # "rounded" | "classic" | "chamfer" | "sharp"
-    slanted_leq: bool        # parallel-slanted <= >= vs horizontal-bar <= >=
-    accent_color: str        # hex accent color for specimen headers
+    slanted_leq: bool
+    accent_color: str
 
-    # Dyslexia & hyperlegibility ergonomic parameters (backward-compatible defaults)
-    bottom_weight: float = 1.0    # >1.0 thickens lower bowl arcs & baseline bars (gravity anchor)
-    anti_mirror: bool = False     # Asymmetric b/d, p/q, n/u, and non-rotated 6/9
-    single_story_a: bool = False  # Open single-story 'a' in upright Roman (eliminates a/o/e confusion)
-    wide_aperture: bool = False   # Extra-wide open apertures on C, c, e, s, S, 3, 5
-    punct_scale: float = 1.0      # Oversized clear punctuation dots/commas/semicolons for code
+    # Specialized typographic architecture switches
+    bottom_weight: float = 1.0     # >1.0 heavy-bottom teardrop gravity (1.95x in Gravhelm!)
+    top_taper: float = 1.0         # <1.0 tapers upper stems/arcs lighter (0.76 in Gravhelm!)
+    anti_mirror: bool = False      # Exaggerated asymmetric b/d, p/q, n/u, non-rotated 6/9
+    single_story_a: bool = False   # True single-story 'a' in upright Roman
+    wide_aperture: bool = False    # Wide open apertures on C, G, S, c, e, s
+    punct_scale: float = 1.0       # Oversized clear punctuation
+    ball_terminals: bool = False   # Typewriter teardrop ball terminals (Runewake)
+    wedge_spurs: bool = False      # Sharp triangular chiseled wedge spurs (Pyrelith)
+    organic_curve: bool = False    # Gently hand-curved casual stems (Veloflux)
+    splayed_mw: bool = False       # Classic humanist splayed M/W legs (Emberfen)
+    cursive_italic: bool = False   # Expressive calligraphic italic tails (Duskloom, Emberfen)
+    slab_scale: float = 1.0        # Slab serif prominence multiplier (1.45x in Runewake)
+    soft_slabs: bool = False       # Pill-rounded gentle tracking slabs (Exospan)
+    casual_tilt: float = 0.0       # Hand-drawn organic bowl/crossbar tilt deg (Veloflux)
     category: str = "scifi-fantasy"
 
     @property
@@ -69,6 +83,14 @@ class FontProfile:
     @property
     def is_octagonal(self) -> bool:
         return self.bowl_style == "octagonal"
+
+    @property
+    def is_round_bowl(self) -> bool:
+        return self.bowl_style == "round"
+
+    @property
+    def is_eurostile(self) -> bool:
+        return self.bowl_style == "eurostile"
 
     @property
     def has_inktraps(self) -> bool:
@@ -190,10 +212,9 @@ class StyleConfig:
 
 
 def build_styles(profile: FontProfile) -> list[StyleConfig]:
-    """Derive 6 optically calibrated styles (Regular/Medium/Bold x Roman/Italic)."""
+    """Derive 8 optically calibrated Retina/4K/UHD styles (400/500/600/700 x Roman/Italic)."""
     r = profile.sh_ratio
-    # Clamp scale for box-drawing weights so narrow 500u cells stay crisp
-    box_scale = min(1.0, profile.advance / 600.0)
+    box_scale = min(1.05, max(0.76, profile.advance / 600.0))
 
     def make(
         name: str,
@@ -209,9 +230,9 @@ def build_styles(profile: FontProfile) -> list[StyleConfig]:
         if is_italic:
             sv = round(sv * 0.975, 1)
         sh = round(sv * r, 1)
-        sd = round(sv * (0.94 + (r - 0.85) * 0.25), 1)
-        thin = round(sh * 0.88, 1)
-        hair = round(sh * 0.74, 1)
+        sd = round(sv * (0.93 + (r - 0.85) * 0.22), 1)
+        thin = round(max(sh * 0.88, 34.0), 1)
+        hair = round(max(sh * 0.74, 28.0), 1)
         return StyleConfig(
             profile=profile,
             name=name,
@@ -230,17 +251,19 @@ def build_styles(profile: FontProfile) -> list[StyleConfig]:
         )
 
     return [
-        make("Regular", "Regular", "Regular", 400, False, False, profile.regular_sv, 64.0, 122.0),
-        make("Medium", "Medium", "Regular", 500, False, False, profile.medium_sv, 72.0, 134.0),
-        make("Bold", "Bold", "Bold", 700, True, False, profile.bold_sv, 84.0, 152.0),
-        make("Italic", "Italic", "Italic", 400, False, True, profile.regular_sv, 64.0, 122.0),
-        make("MediumItalic", "Medium Italic", "Italic", 500, False, True, profile.medium_sv, 72.0, 134.0),
-        make("BoldItalic", "Bold Italic", "Bold Italic", 700, True, True, profile.bold_sv, 84.0, 152.0),
+        make("Regular",        "Regular",         "Regular",     400, False, False, profile.regular_sv,  68.0, 128.0),
+        make("Medium",         "Medium",          "Regular",     500, False, False, profile.medium_sv,   76.0, 140.0),
+        make("SemiBold",       "SemiBold",        "Regular",     600, False, False, profile.semibold_sv, 84.0, 152.0),
+        make("Bold",           "Bold",            "Bold",        700, True,  False, profile.bold_sv,     92.0, 164.0),
+        make("Italic",         "Italic",          "Italic",      400, False, True,  profile.regular_sv,  68.0, 128.0),
+        make("MediumItalic",   "Medium Italic",   "Italic",      500, False, True,  profile.medium_sv,   76.0, 140.0),
+        make("SemiBoldItalic", "SemiBold Italic", "Italic",      600, False, True,  profile.semibold_sv, 84.0, 152.0),
+        make("BoldItalic",     "Bold Italic",     "Bold Italic", 700, True,  True,  profile.bold_sv,     92.0, 164.0),
     ]
 
 
 # ---------------------------------------------------------------------------
-# THE 6 UNIQUE SCI-FI & FANTASY TERMINAL NERD FONT PROFILES
+# 6 UNIQUE SCI-FI & FANTASY TERMINAL NERD FONT PROFILES (DISTINCT ARCHITECTURES)
 # ---------------------------------------------------------------------------
 
 DUSKLOOM = FontProfile(
@@ -248,29 +271,30 @@ DUSKLOOM = FontProfile(
     family_name="Duskloom Mono",
     ps_prefix="DuskloomMono",
     vendor_id="DSKL",
-    tagline="Cozy-arcane soft-rounded terminal monospace with pill terminals & 12° cursive italics",
-    genre="Fantasy / Cozy-Arcane",
+    tagline="Chunky full-pill rounded circular mono with single-story 'a' & expressive 12° cursive italics",
+    genre="Fantasy / Cozy-Arcane Pill-Rounded",
     description=(
-        "A warm, soft-rounded coding and terminal monospace typeface inspired by twilight lantern-lit "
-        "studies, featuring pill-rounded stroke terminals, gentle superellipse bowls, oval-dotted zero, "
-        "and flowing 12-degree cursive italics."
+        "A lush, Retina-weighted soft-rounded coding typeface built on pure circular bowls, "
+        "full semicircular pill stroke terminals on every open stem and bar, upright single-story a, "
+        "and expressive 12-degree cursive italics."
     ),
-    advance=600,
-    x_height=545.0,
+    advance=610,
+    x_height=540.0,
     cap_height=725.0,
-    ascender=755.0,
-    descender=-230.0,
-    side_bearing=60.0,
-    wide_bearing=42.0,
-    narrow_bearing=80.0,
-    overshoot=13.0,
-    super_k=0.56,
+    ascender=760.0,
+    descender=-232.0,
+    side_bearing=56.0,
+    wide_bearing=38.0,
+    narrow_bearing=76.0,
+    overshoot=15.0,
+    super_k=0.5523,
     italic_deg=12.0,
-    sh_ratio=0.93,
-    regular_sv=83.0,
-    medium_sv=99.0,
-    bold_sv=125.0,
-    bowl_style="squircle",
+    sh_ratio=0.95,
+    regular_sv=94.0,
+    medium_sv=108.0,
+    semibold_sv=124.0,
+    bold_sv=142.0,
+    bowl_style="round",
     terminal_style="rounded",
     dot_style="round_soft",
     zero_default="dotted",
@@ -283,6 +307,8 @@ DUSKLOOM = FontProfile(
     brace_style="rounded",
     slanted_leq=True,
     accent_color="C4B5FD",
+    single_story_a=True,
+    cursive_italic=True,
 )
 
 RUNEWAKE = FontProfile(
@@ -290,28 +316,29 @@ RUNEWAKE = FontProfile(
     family_name="Runewake Mono",
     ps_prefix="RunewakeMono",
     vendor_id="RNWK",
-    tagline="Arcane architectural slab-serif terminal monospace with diamond dots & barred zero",
-    genre="Fantasy / Arcane Grimoire",
+    tagline="True typewriter slab-serif coding mono with bold slabs, teardrop ball terminals & barred zero",
+    genre="Fantasy / Arcane Slab-Serif Typewriter",
     description=(
-        "An editorial slab-serif coding and terminal typeface forged with crisp geometric slab feet, "
-        "faceted diamond punctuation dots, true double-story g, center-barred zero, and composed "
-        "8-degree scholarly italics."
+        "An unmistakable typewriter slab-serif coding typeface with crisp stems, prominent "
+        "architectural slab serifs on every capital and lowercase stem, teardrop ball terminals on "
+        "c/f/r/s/y, true double-story g, diamond dots, and center-barred zero."
     ),
-    advance=600,
-    x_height=518.0,
+    advance=610,
+    x_height=510.0,
     cap_height=735.0,
-    ascender=762.0,
-    descender=-232.0,
+    ascender=770.0,
+    descender=-236.0,
     side_bearing=58.0,
     wide_bearing=40.0,
     narrow_bearing=76.0,
     overshoot=11.0,
-    super_k=0.60,
+    super_k=0.58,
     italic_deg=8.0,
-    sh_ratio=0.84,
-    regular_sv=84.0,
-    medium_sv=100.0,
-    bold_sv=126.0,
+    sh_ratio=0.86,
+    regular_sv=80.0,
+    medium_sv=94.0,
+    semibold_sv=110.0,
+    bold_sv=128.0,
     bowl_style="slab",
     terminal_style="slab",
     dot_style="diamond",
@@ -325,6 +352,8 @@ RUNEWAKE = FontProfile(
     brace_style="classic",
     slanted_leq=False,
     accent_color="FCD34D",
+    ball_terminals=True,
+    slab_scale=1.45,
 )
 
 VOIDFRAME = FontProfile(
@@ -332,28 +361,29 @@ VOIDFRAME = FontProfile(
     family_name="Voidframe Mono",
     ps_prefix="VoidframeMono",
     vendor_id="VDFR",
-    tagline="Wide 640u octagonal 45°-chamfered orbital command-bridge HUD monospace",
-    genre="Sci-Fi / Orbital Bridge HUD",
+    tagline="Low-slung wide 650u mechanical 45°-octagonal cyberpunk HUD monospace",
+    genre="Sci-Fi / Orbital Bridge Octagonal HUD",
     description=(
-        "A wide, precision-machined sci-fi terminal typeface built on 45-degree chamfered octagonal "
-        "geometry, hexagonal-cut dots, angular command braces, slashed zero, and crisp 10-degree "
-        "tactical italics across a spacious 640-unit cell."
+        "A wide, heavy-presence sci-fi terminal typeface engineered with low-slung 692 cap height, "
+        "hard 45-degree chamfered octagonal polygon geometry on every curved letter and digit, "
+        "octagonal HUD dots, angular command braces, and tactical 10-degree italics."
     ),
-    advance=640,
-    x_height=560.0,
-    cap_height=735.0,
-    ascender=755.0,
-    descender=-225.0,
-    side_bearing=62.0,
-    wide_bearing=44.0,
-    narrow_bearing=84.0,
-    overshoot=8.0,
+    advance=650,
+    x_height=535.0,
+    cap_height=692.0,
+    ascender=735.0,
+    descender=-222.0,
+    side_bearing=58.0,
+    wide_bearing=40.0,
+    narrow_bearing=80.0,
+    overshoot=6.0,
     super_k=0.72,
     italic_deg=10.0,
-    sh_ratio=0.90,
-    regular_sv=86.0,
-    medium_sv=103.0,
-    bold_sv=130.0,
+    sh_ratio=0.92,
+    regular_sv=96.0,
+    medium_sv=112.0,
+    semibold_sv=128.0,
+    bold_sv=146.0,
     bowl_style="octagonal",
     terminal_style="chamfer",
     dot_style="octagon",
@@ -362,7 +392,7 @@ VOIDFRAME = FontProfile(
     g_style="single",
     seven_style="hooked",
     q_tail_style="chamfer",
-    m_apex_ratio=0.22,
+    m_apex_ratio=0.24,
     asterisk_points=6,
     brace_style="chamfer",
     slanted_leq=True,
@@ -374,28 +404,29 @@ WARPWELL = FontProfile(
     family_name="Warpwell Mono",
     ps_prefix="WarpwellMono",
     vendor_id="WRPW",
-    tagline="Ultra-compact 500u condensed deep-space telemetry monospace (+20% more columns)",
-    genre="Sci-Fi / Deep-Space Condensed",
+    tagline="Dramatically tall & ultra-condensed 470u deep-space telemetry mono (+28% more columns)",
+    genre="Sci-Fi / Tall Ultra-Condensed Telemetry",
     description=(
-        "An ultra-dense 500-unit condensed terminal and tmux-grid typeface delivering 20% more "
-        "columns per pane, with tall 565 x-height, vertical stadium bowls, pill dots, dotted zero, "
-        "and brisk 11-degree starfighter telemetry italics."
+        "An ultra-compact 470-unit condensed terminal and tmux-grid typeface packing 28% more "
+        "columns per pane, distinguished by soaring 795 caps, tall 595 x-height, crisp Retina-tuned "
+        "vertical stems, pill dots, and brisk 11-degree telemetry italics."
     ),
-    advance=500,
-    x_height=565.0,
-    cap_height=755.0,
-    ascender=775.0,
-    descender=-225.0,
-    side_bearing=44.0,
-    wide_bearing=30.0,
-    narrow_bearing=60.0,
+    advance=470,
+    x_height=595.0,
+    cap_height=795.0,
+    ascender=815.0,
+    descender=-222.0,
+    side_bearing=38.0,
+    wide_bearing=24.0,
+    narrow_bearing=54.0,
     overshoot=11.0,
-    super_k=0.61,
+    super_k=0.62,
     italic_deg=11.0,
-    sh_ratio=0.89,
-    regular_sv=72.0,
-    medium_sv=86.0,
-    bold_sv=108.0,
+    sh_ratio=0.90,
+    regular_sv=76.0,
+    medium_sv=88.0,
+    semibold_sv=102.0,
+    bold_sv=118.0,
     bowl_style="squircle",
     terminal_style="flat",
     dot_style="pill",
@@ -416,28 +447,29 @@ PYRELITH = FontProfile(
     family_name="Pyrelith Mono",
     ps_prefix="PyrelithMono",
     vendor_id="PYRL",
-    tagline="High-contrast modulated inktrap science-fantasy monospace with crossed 7 & lozenge dots",
-    genre="Science-Fantasy / Obsidian Editorial",
+    tagline="Dramatic high-contrast Didone / wedge-chisel editorial mono (0.48 contrast) with inktraps",
+    genre="Science-Fantasy / High-Contrast Didone Editorial",
     description=(
-        "A high-contrast editorial terminal typeface pairing bold vertical stems with crisp "
-        "modulated horizontals (0.73 contrast), optical inktrap vertex notches, faceted lozenge "
-        "dots, European crossed 7, and hairline-slashed zero in a relaxed 620-unit grid."
+        "A striking high-contrast editorial coding typeface pairing bold 106-unit vertical stems "
+        "against razor-crisp 0.48-ratio horizontals, sharp triangular wedge spurs, optical inktrap "
+        "vertex cutouts, faceted lozenge dots, and European crossed 7."
     ),
     advance=620,
-    x_height=530.0,
-    cap_height=745.0,
-    ascender=768.0,
-    descender=-230.0,
-    side_bearing=62.0,
-    wide_bearing=44.0,
-    narrow_bearing=82.0,
-    overshoot=12.0,
-    super_k=0.58,
+    x_height=525.0,
+    cap_height=755.0,
+    ascender=782.0,
+    descender=-234.0,
+    side_bearing=58.0,
+    wide_bearing=40.0,
+    narrow_bearing=78.0,
+    overshoot=13.0,
+    super_k=0.56,
     italic_deg=10.0,
-    sh_ratio=0.73,
-    regular_sv=92.0,
-    medium_sv=108.0,
-    bold_sv=134.0,
+    sh_ratio=0.48,
+    regular_sv=106.0,
+    medium_sv=120.0,
+    semibold_sv=134.0,
+    bold_sv=150.0,
     bowl_style="chiseled",
     terminal_style="chisel",
     dot_style="lozenge",
@@ -446,11 +478,12 @@ PYRELITH = FontProfile(
     g_style="single",
     seven_style="crossed",
     q_tail_style="external",
-    m_apex_ratio=0.26,
+    m_apex_ratio=0.28,
     asterisk_points=5,
     brace_style="sharp",
     slanted_leq=False,
     accent_color="FB7185",
+    wedge_spurs=True,
 )
 
 EMBERFEN = FontProfile(
@@ -458,29 +491,30 @@ EMBERFEN = FontProfile(
     family_name="Emberfen Mono",
     ps_prefix="EmberfenMono",
     vendor_id="EMBF",
-    tagline="Airy humanist mist-lantern monospace with soft ovals, angled apertures & double-story g",
-    genre="Fantasy / Humanist Lantern",
+    tagline="Classic airy circular-bowl humanist mono with low 485 x-height, soaring 795 ascenders & splayed M/W",
+    genre="Fantasy / Classic Airy Humanist",
     description=(
-        "An open, legible humanist coding and terminal typeface with airy 522 x-height, tall "
-        "768 ascenders, soft oval curves, diagonal humanist aperture cuts, double-story g, slashed "
-        "zero default, and graceful 11-degree italics."
+        "A serene Renaissance-proportioned humanist coding typeface built on pure circular bowls "
+        "(never boxy squircles), an airy 485 x-height paired with soaring 795 ascenders, classic "
+        "splayed M/W legs, diagonal humanist aperture cuts, double-story g, and cursive 11-degree italics."
     ),
-    advance=600,
-    x_height=522.0,
-    cap_height=740.0,
-    ascender=768.0,
-    descender=-235.0,
-    side_bearing=60.0,
-    wide_bearing=42.0,
+    advance=610,
+    x_height=485.0,
+    cap_height=755.0,
+    ascender=795.0,
+    descender=-248.0,
+    side_bearing=58.0,
+    wide_bearing=38.0,
     narrow_bearing=78.0,
-    overshoot=13.0,
-    super_k=0.54,
+    overshoot=15.0,
+    super_k=0.5523,
     italic_deg=11.0,
-    sh_ratio=0.88,
-    regular_sv=82.0,
-    medium_sv=98.0,
-    bold_sv=124.0,
-    bowl_style="squircle",
+    sh_ratio=0.84,
+    regular_sv=90.0,
+    medium_sv=104.0,
+    semibold_sv=120.0,
+    bold_sv=138.0,
+    bowl_style="round",
     terminal_style="angled",
     dot_style="circle",
     zero_default="slashed",
@@ -488,15 +522,17 @@ EMBERFEN = FontProfile(
     g_style="double",
     seven_style="curved",
     q_tail_style="external",
-    m_apex_ratio=0.12,
+    m_apex_ratio=0.10,
     asterisk_points=5,
     brace_style="classic",
     slanted_leq=True,
     accent_color="FDBA74",
+    splayed_mw=True,
+    cursive_italic=True,
 )
 
 # ---------------------------------------------------------------------------
-# 5 READABILITY, CODING & DYSLEXIA SCI-FI TERMINAL NERD FONT PROFILES
+# 5 READABILITY, CODING & DYSLEXIA SCI-FI NERD FONT PROFILES (DISTINCT ERGONOMICS)
 # ---------------------------------------------------------------------------
 
 GRAVHELM = FontProfile(
@@ -504,29 +540,30 @@ GRAVHELM = FontProfile(
     family_name="Gravhelm Mono",
     ps_prefix="GravhelmMono",
     vendor_id="GRVH",
-    tagline="Gravity-weighted dyslexia anchor mono (1.48x bottom weight) with anti-mirroring b/d/p/q",
-    genre="Sci-Fi / Dyslexia Gravity Anchor",
+    tagline="True 2.25x pear-shaped heavy-bottom teardrop gravity dyslexia mono with flared baseline anchors",
+    genre="Sci-Fi / Heavy-Bottom Teardrop Gravity",
     description=(
-        "A dyslexia-first coding and terminal monospace typeface engineered with 1.48x gravity-weighted "
-        "baselines and lower bowl arcs to prevent letter flipping, full anti-mirroring asymmetry on "
-        "b/d, p/q, n/u, and 6/9, wide open apertures, and oversized code punctuation."
+        "A dyslexia-first Retina coding typeface engineered with dramatic 2.25x pear-shaped "
+        "heavy-bottom bowls and 1.55x flared teardrop stems tapering up to light 0.68x crowns, "
+        "visually anchoring every letter to the baseline while breaking b/d, p/q, n/u, and 6/9 symmetry."
     ),
-    advance=630,
-    x_height=535.0,
-    cap_height=745.0,
-    ascender=785.0,
-    descender=-248.0,
-    side_bearing=68.0,
-    wide_bearing=48.0,
-    narrow_bearing=88.0,
-    overshoot=12.0,
-    super_k=0.58,
+    advance=650,
+    x_height=540.0,
+    cap_height=752.0,
+    ascender=792.0,
+    descender=-252.0,
+    side_bearing=62.0,
+    wide_bearing=42.0,
+    narrow_bearing=82.0,
+    overshoot=14.0,
+    super_k=0.56,
     italic_deg=8.0,
-    sh_ratio=0.90,
-    regular_sv=82.0,
-    medium_sv=97.0,
-    bold_sv=122.0,
-    bowl_style="squircle",
+    sh_ratio=0.88,
+    regular_sv=88.0,
+    medium_sv=102.0,
+    semibold_sv=116.0,
+    bold_sv=132.0,
+    bowl_style="gravity",
     terminal_style="flat",
     dot_style="round_soft",
     zero_default="slashed",
@@ -539,11 +576,11 @@ GRAVHELM = FontProfile(
     brace_style="classic",
     slanted_leq=False,
     accent_color="67E8F9",
-    bottom_weight=1.48,
+    bottom_weight=2.25,
+    top_taper=0.68,
     anti_mirror=True,
-    single_story_a=False,
     wide_aperture=True,
-    punct_scale=1.18,
+    punct_scale=1.30,
     category="dyslexia-readability",
 )
 
@@ -552,46 +589,46 @@ TACHYLUX = FontProfile(
     family_name="Tachylux Mono",
     ps_prefix="TachyluxMono",
     vendor_id="TCLX",
-    tagline="Hyperlegible asymmetric coding mono — maximum disambiguation for b/d, p/q, 1/l/I, 0/O, 6/9",
-    genre="Sci-Fi / Hyperlegible Coding",
+    tagline="Hyperlegible high-silhouette coding mono — low 492 x-height, soaring 808 ascenders & 55° open cuts",
+    genre="Sci-Fi / High-Silhouette Hyperlegible",
     description=(
-        "A hyperlegible terminal and programming typeface modeled on low-vision and dyslexia "
-        "disambiguation research: crisp asymmetric spurs on b/d/p/q/n/u, non-rotated 6/9, tall 788 "
-        "ascenders and deep -250 descenders for distinct word shapes, and wide-open apertures."
+        "A razor-sharp Retina/4K hyperlegible monospace engineered for maximum word-shape "
+        "(bouma) contrast: low 492 x-height against soaring 808 ascenders and -255 descenders, "
+        "bold exaggerated hooks on b/d/p/q/n/u/6/9/1/l/I, wide 55-degree sliced apertures, and 1.34x punctuation."
     ),
-    advance=620,
-    x_height=525.0,
-    cap_height=748.0,
-    ascender=788.0,
-    descender=-250.0,
-    side_bearing=66.0,
-    wide_bearing=46.0,
-    narrow_bearing=86.0,
-    overshoot=12.0,
-    super_k=0.56,
+    advance=615,
+    x_height=492.0,
+    cap_height=762.0,
+    ascender=808.0,
+    descender=-255.0,
+    side_bearing=58.0,
+    wide_bearing=38.0,
+    narrow_bearing=78.0,
+    overshoot=13.0,
+    super_k=0.5523,
     italic_deg=8.0,
-    sh_ratio=0.89,
-    regular_sv=83.0,
-    medium_sv=99.0,
-    bold_sv=124.0,
-    bowl_style="squircle",
+    sh_ratio=0.88,
+    regular_sv=96.0,
+    medium_sv=110.0,
+    semibold_sv=126.0,
+    bold_sv=144.0,
+    bowl_style="round",
     terminal_style="angled",
-    dot_style="circle",
+    dot_style="diamond",
     zero_default="dotted",
     zero_alt="slashed",
     g_style="single",
     seven_style="hooked",
     q_tail_style="external",
-    m_apex_ratio=0.14,
+    m_apex_ratio=0.12,
     asterisk_points=5,
-    brace_style="classic",
+    brace_style="sharp",
     slanted_leq=True,
     accent_color="A78BFA",
     bottom_weight=1.08,
     anti_mirror=True,
-    single_story_a=False,
     wide_aperture=True,
-    punct_scale=1.16,
+    punct_scale=1.34,
     category="dyslexia-readability",
 )
 
@@ -600,29 +637,30 @@ EXOSPAN = FontProfile(
     family_name="Exospan Mono",
     ps_prefix="ExospanMono",
     vendor_id="EXSP",
-    tagline="Wide 660u low-crowding dyslexia mono with generous letter spacing & soft rounded terminals",
-    genre="Sci-Fi / Anti-Crowding Wide",
+    tagline="Ultra-wide 720u anti-crowding mono with soft pill-rounded eye-tracking slabs (114u side bearings)",
+    genre="Sci-Fi / Wide Soft-Slab Anti-Crowding",
     description=(
-        "An airy, anti-crowding monospace typeface built on a spacious 660-unit cell with generous "
-        "84-unit side bearings to reduce visual crowding and line-tracking fatigue, paired with "
-        "soft rounded terminals, anti-mirroring letterforms, and bold code punctuation."
+        "An ultra-spacious 720-unit anti-crowding monospace with 114-unit side bearings and "
+        "gentle pill-rounded tracking slabs that guide the eye horizontally across wide lines "
+        "while eliminating visual crowding and harsh glare on 4K/UHD monitors."
     ),
-    advance=660,
-    x_height=535.0,
+    advance=720,
+    x_height=532.0,
     cap_height=740.0,
-    ascender=780.0,
-    descender=-245.0,
-    side_bearing=84.0,
-    wide_bearing=64.0,
-    narrow_bearing=102.0,
-    overshoot=13.0,
-    super_k=0.55,
+    ascender=784.0,
+    descender=-246.0,
+    side_bearing=114.0,
+    wide_bearing=90.0,
+    narrow_bearing=132.0,
+    overshoot=14.0,
+    super_k=0.5523,
     italic_deg=9.0,
     sh_ratio=0.92,
-    regular_sv=82.0,
-    medium_sv=98.0,
-    bold_sv=124.0,
-    bowl_style="squircle",
+    regular_sv=90.0,
+    medium_sv=104.0,
+    semibold_sv=120.0,
+    bold_sv=138.0,
+    bowl_style="round",
     terminal_style="rounded",
     dot_style="round_soft",
     zero_default="slashed",
@@ -635,11 +673,12 @@ EXOSPAN = FontProfile(
     brace_style="rounded",
     slanted_leq=True,
     accent_color="5EEAD4",
-    bottom_weight=1.10,
+    bottom_weight=1.08,
     anti_mirror=True,
-    single_story_a=False,
     wide_aperture=True,
-    punct_scale=1.18,
+    punct_scale=1.24,
+    soft_slabs=True,
+    slab_scale=1.12,
     category="dyslexia-readability",
 )
 
@@ -648,46 +687,46 @@ NAVDECK = FontProfile(
     family_name="Navdeck Mono",
     ps_prefix="NavdeckMono",
     vendor_id="NVDK",
-    tagline="Avionics cockpit clarity mono (640u) — zero-error glance recognition & low-fatigue 7° italic",
-    genre="Sci-Fi / Avionics Clarity",
+    tagline="Full Eurostile/B612 square-screen avionics HUD mono (660u, boxy k=0.80 across ALL letters & digits)",
+    genre="Sci-Fi / Square-Screen Avionics HUD",
     description=(
-        "A high-clarity instrument-grade terminal typeface inspired by cockpit avionics typography: "
-        "open humanist counters, subtle 1.18x baseline grounding, double-story g, hooked 7, "
-        "center-barred zero, oversized punctuation, and calm 7-degree low-fatigue italics."
+        "An unmistakable cockpit-instrument monospace applying flat-sided Eurostile/Microgramma "
+        "square-screen geometry across every curved letter and digit (including S, s, 2, 3, 5, 6, 9), "
+        "thick 102-unit Retina strokes, tall 585 x-height, barred zero, and calm 5-degree italics."
     ),
-    advance=640,
-    x_height=542.0,
-    cap_height=745.0,
+    advance=660,
+    x_height=585.0,
+    cap_height=748.0,
     ascender=782.0,
-    descender=-245.0,
-    side_bearing=72.0,
-    wide_bearing=52.0,
-    narrow_bearing=92.0,
-    overshoot=12.0,
-    super_k=0.59,
-    italic_deg=7.0,
-    sh_ratio=0.88,
-    regular_sv=85.0,
-    medium_sv=101.0,
-    bold_sv=127.0,
-    bowl_style="squircle",
-    terminal_style="angled",
-    dot_style="octagon",
+    descender=-238.0,
+    side_bearing=62.0,
+    wide_bearing=44.0,
+    narrow_bearing=82.0,
+    overshoot=6.0,
+    super_k=0.80,
+    italic_deg=5.0,
+    sh_ratio=0.91,
+    regular_sv=102.0,
+    medium_sv=118.0,
+    semibold_sv=134.0,
+    bold_sv=152.0,
+    bowl_style="eurostile",
+    terminal_style="flat",
+    dot_style="square",
     zero_default="barred",
     zero_alt="slashed",
     g_style="double",
     seven_style="hooked",
     q_tail_style="external",
-    m_apex_ratio=0.20,
+    m_apex_ratio=0.22,
     asterisk_points=5,
-    brace_style="classic",
+    brace_style="sharp",
     slanted_leq=False,
     accent_color="FDE047",
     bottom_weight=1.18,
     anti_mirror=True,
-    single_story_a=False,
     wide_aperture=True,
-    punct_scale=1.20,
+    punct_scale=1.28,
     category="dyslexia-readability",
 )
 
@@ -696,29 +735,30 @@ VELOFLUX = FontProfile(
     family_name="Veloflux Mono",
     ps_prefix="VelofluxMono",
     vendor_id="VLFX",
-    tagline="Warm single-story 'a' dyslexia coding mono with gentle baseline weight & pill caps",
-    genre="Sci-Fi / Warm Single-Story Dyslexia",
+    tagline="True friendly handwritten marker-pen dyslexia mono — expressive curved stems, tilted 'e' & single-story 'a'",
+    genre="Sci-Fi / Handwritten Marker Casual",
     description=(
-        "A friendly, high-readability coding and dyslexia monospace typeface featuring a true "
-        "single-story open 'a' in upright Roman to eliminate a/o/e confusion, gentle 1.24x bottom "
-        "gravity weighting, pill-rounded terminals, anti-mirroring b/d/p/q/6/9, and tall 782 ascenders."
+        "A warm, genuinely handwritten casual dyslexia coding typeface inspired by Comic Mono and "
+        "Shantell Sans: expressive bowed marker stems, softly tilted organic bowls, diagonally sloped "
+        "Venetian crossbar on 'e', upright single-story 'a', curved K/k/R/V/W/v/w/y, and rounded marker caps."
     ),
-    advance=620,
-    x_height=532.0,
-    cap_height=742.0,
-    ascender=782.0,
-    descender=-248.0,
-    side_bearing=66.0,
-    wide_bearing=46.0,
-    narrow_bearing=86.0,
-    overshoot=13.0,
-    super_k=0.54,
-    italic_deg=9.0,
-    sh_ratio=0.92,
-    regular_sv=82.0,
-    medium_sv=98.0,
-    bold_sv=123.0,
-    bowl_style="squircle",
+    advance=630,
+    x_height=542.0,
+    cap_height=745.0,
+    ascender=788.0,
+    descender=-252.0,
+    side_bearing=60.0,
+    wide_bearing=40.0,
+    narrow_bearing=80.0,
+    overshoot=16.0,
+    super_k=0.5523,
+    italic_deg=11.0,
+    sh_ratio=0.95,
+    regular_sv=94.0,
+    medium_sv=108.0,
+    semibold_sv=124.0,
+    bold_sv=142.0,
+    bowl_style="round",
     terminal_style="rounded",
     dot_style="round_soft",
     zero_default="dotted",
@@ -731,16 +771,23 @@ VELOFLUX = FontProfile(
     brace_style="rounded",
     slanted_leq=True,
     accent_color="FDA4AF",
-    bottom_weight=1.24,
+    bottom_weight=1.20,
     anti_mirror=True,
     single_story_a=True,
     wide_aperture=True,
-    punct_scale=1.18,
+    punct_scale=1.28,
+    organic_curve=True,
+    cursive_italic=True,
+    casual_tilt=4.5,
     category="dyslexia-readability",
 )
 
 DYSLEXIA_PROFILES: dict[str, FontProfile] = {
     p.slug: p for p in (GRAVHELM, TACHYLUX, EXOSPAN, NAVDECK, VELOFLUX)
+}
+
+SCIFI_SIX_PROFILES: dict[str, FontProfile] = {
+    p.slug: p for p in (DUSKLOOM, RUNEWAKE, VOIDFRAME, WARPWELL, PYRELITH, EMBERFEN)
 }
 
 ALL_PROFILES: dict[str, FontProfile] = {

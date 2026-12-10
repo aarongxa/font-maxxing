@@ -1,7 +1,13 @@
-"""Multi-archetype Skia PathOps & analytical Bezier geometry engine.
+"""Multi-architecture Skia PathOps & analytical Bezier geometry engine.
 
-Supports squircle, 45-degree octagonal chamfer, rounded pill caps, slab serifs,
-optical inktrap notches, and 6 distinct punctuation dot geometries.
+Supports genuinely distinct typeface constructions:
+- Pure circular/elliptical bowls ("round")
+- Flat-sided Eurostile/Microgramma square-screen superellipses ("eurostile")
+- Hard 45-degree chamfered octagonal HUD polygons ("octagonal")
+- Heavy-bottom teardrop gravity tapering ("gravity" via sh_bot + top_taper)
+- Organic hand-bowed casual Bezier stems ("organic_curve")
+- Prominent typewriter slab serifs + teardrop ball terminals
+- Sharp Didone wedge spurs + optical inktrap cutouts
 """
 
 from __future__ import annotations
@@ -101,13 +107,12 @@ def rect(x0: float, y0: float, x1: float, y1: float) -> pathops.Path:
 
 
 def pill_rect(x0: float, y0: float, x1: float, y1: float, r: float | None = None) -> pathops.Path:
-    """Rectangle with soft pill-rounded corners (for Duskloom Mono)."""
     xa, xb = min(x0, x1), max(x0, x1)
     ya, yb = min(y0, y1), max(y0, y1)
     w, h = xb - xa, yb - ya
     if w <= 1e-4 or h <= 1e-4:
         return new_path()
-    rad = min(w, h) * 0.46 if r is None else min(r, w * 0.49, h * 0.49)
+    rad = min(w, h) * 0.49 if r is None else min(r, w * 0.49, h * 0.49)
     return squircle(xa, ya, xb, yb, rx=rad, ry=rad, k=0.55228475)
 
 
@@ -124,13 +129,13 @@ def polygon(pts: Sequence[Point]) -> pathops.Path:
 
 def stem(x_center: float, y0: float, y1: float, width: float, rounded: bool = False) -> pathops.Path:
     if rounded:
-        return pill_rect(x_center - width / 2.0, y0, x_center + width / 2.0, y1, r=width * 0.44)
+        return pill_rect(x_center - width / 2.0, y0, x_center + width / 2.0, y1, r=width * 0.48)
     return rect(x_center - width / 2.0, y0, x_center + width / 2.0, y1)
 
 
 def bar(x0: float, x1: float, y_center: float, thickness: float, rounded: bool = False) -> pathops.Path:
     if rounded:
-        return pill_rect(x0, y_center - thickness / 2.0, x1, y_center + thickness / 2.0, r=thickness * 0.44)
+        return pill_rect(x0, y_center - thickness / 2.0, x1, y_center + thickness / 2.0, r=thickness * 0.48)
     return rect(x0, y_center - thickness / 2.0, x1, y_center + thickness / 2.0)
 
 
@@ -138,8 +143,52 @@ def rect_styled(x0: float, y0: float, x1: float, y1: float, rounded: bool = Fals
     if rounded:
         xa, xb = min(x0, x1), max(x0, x1)
         ya, yb = min(y0, y1), max(y0, y1)
-        return pill_rect(xa, ya, xb, yb, r=min(xb - xa, yb - ya) * 0.42)
+        return pill_rect(xa, ya, xb, yb, r=min(xb - xa, yb - ya) * 0.48)
     return rect(x0, y0, x1, y1)
+
+
+def organic_stem(x0: float, y0: float, y1: float, sv: float, bow: float = 14.0) -> pathops.Path:
+    """Gently bowed handwritten/casual stem with full rounded pill caps (Veloflux Mono)."""
+    cx = x0 + sv * 0.5
+    h = y1 - y0
+    if h < sv * 1.4:
+        return pill_rect(x0, y0, x0 + sv, y1, r=sv * 0.48)
+    r = sv * 0.48
+    cl = cubic_chain(
+        (cx, y0 + r),
+        [((cx + bow, y0 + h * 0.35), (cx - bow * 0.45, y0 + h * 0.70), (cx, y1 - r))],
+    )
+    return stroke_mono(cl, sv, cap=pathops.LineCap.ROUND_CAP, join=pathops.LineJoin.ROUND_JOIN)
+
+
+def organic_bar(x0: float, x1: float, y_center: float, sh: float, tilt: float = 9.0) -> pathops.Path:
+    """Subtle friendly arched/tilted crossbar for casual organic mono (Veloflux Mono)."""
+    w = x1 - x0
+    r = sh * 0.48
+    if w < sh * 1.5:
+        return pill_rect(x0, y_center - sh * 0.5, x1, y_center + sh * 0.5, r=r)
+    cl = cubic_chain(
+        (x0 + r, y_center - tilt * 0.45),
+        [((x0 + w * 0.35, y_center + tilt * 0.55), (x0 + w * 0.68, y_center + tilt * 0.35), (x1 - r, y_center + tilt * 0.40))],
+    )
+    return stroke_mono(cl, sh, cap=pathops.LineCap.ROUND_CAP, join=pathops.LineJoin.ROUND_JOIN)
+
+
+def gravity_stem(x0: float, y0: float, y1: float, sv: float, bot_mult: float = 1.42, top_mult: float = 0.78) -> pathops.Path:
+    """True heavy-bottom teardrop gravity stem tapering smoothly upward (Gravhelm Mono)."""
+    cx = x0 + sv * 0.5
+    wb = sv * bot_mult * 0.5
+    wt = sv * top_mult * 0.5
+    h = y1 - y0
+    ym = y0 + h * 0.42
+    p = pathops.Path()
+    p.moveTo(cx - wb, y0)
+    p.lineTo(cx + wb, y0)
+    p.cubicTo(cx + wb, y0 + h * 0.24, cx + wt, ym, cx + wt, y1)
+    p.lineTo(cx - wt, y1)
+    p.cubicTo(cx - wt, ym, cx - wb, y0 + h * 0.24, cx - wb, y0)
+    p.close()
+    return pathops.simplify(p, fix_winding=True)
 
 
 def diag_bar(
@@ -179,7 +228,6 @@ def squircle(
     r_br: tuple[float, float] | None = None,
     r_bl: tuple[float, float] | None = None,
 ) -> pathops.Path:
-    """Analytical cubic Bezier superellipse box."""
     if ry is None:
         ry = rx
     w, h = x1 - x0, y1 - y0
@@ -229,7 +277,7 @@ def chamfer_box(
     r_br: tuple[float, float] | None = None,
     r_bl: tuple[float, float] | None = None,
 ) -> pathops.Path:
-    """True 45-degree beveled octagonal box (Voidframe Mono sci-fi HUD signature!)."""
+    """True 45-degree beveled octagonal polygon box (Voidframe Mono)."""
     if ry is None:
         ry = rx
     w, h = x1 - x0, y1 - y0
@@ -238,7 +286,6 @@ def chamfer_box(
 
     def clamp_c(pair: tuple[float, float] | None) -> tuple[float, float]:
         crx, cry = pair if pair is not None else (rx, ry)
-        # Scale down slightly from Bezier corner radius for taut architectural chamfers
         c = min(max(crx, 0.0) * 0.72, max(cry, 0.0) * 0.72, w * 0.44, h * 0.44)
         return (c, c)
 
@@ -248,16 +295,9 @@ def chamfer_box(
     tl_x, tl_y = clamp_c(r_tl)
 
     pts: list[Point] = [
-        (x0 + bl_x, y0),
-        (x1 - br_x, y0),
-        (x1, y0 + br_y),
-        (x1, y1 - tr_y),
-        (x1 - tr_x, y1),
-        (x0 + tl_x, y1),
-        (x0, y1 - tl_y),
-        (x0, y0 + bl_y),
+        (x0 + bl_x, y0), (x1 - br_x, y0), (x1, y0 + br_y), (x1, y1 - tr_y),
+        (x1 - tr_x, y1), (x0 + tl_x, y1), (x0, y1 - tl_y), (x0, y0 + bl_y),
     ]
-    # Deduplicate adjacent zero-length points
     clean: list[Point] = []
     for pt in pts:
         if not clean or math.hypot(pt[0] - clean[-1][0], pt[1] - clean[-1][1]) > 1e-3:
@@ -265,6 +305,38 @@ def chamfer_box(
     if len(clean) >= 2 and math.hypot(clean[0][0] - clean[-1][0], clean[0][1] - clean[-1][1]) <= 1e-3:
         clean.pop()
     return polygon(clean)
+
+
+def gravity_pear_box(
+    x0: float,
+    y0: float,
+    x1: float,
+    y1: float,
+    rx: float,
+    ry: float | None = None,
+    r_tl: tuple[float, float] | None = None,
+    r_tr: tuple[float, float] | None = None,
+    r_br: tuple[float, float] | None = None,
+    r_bl: tuple[float, float] | None = None,
+) -> pathops.Path:
+    """Pear-shaped teardrop gravity bowl: slightly narrower crown, wider fuller weighted base (Gravhelm)."""
+    w, h = x1 - x0, y1 - y0
+    if w <= 0 or h <= 0:
+        return new_path()
+    # Slight top pinch on rounded sides (never pinches flat stem joins where r==0)
+    pinch_l = 0.0 if (r_tl == (0, 0) and r_bl == (0, 0)) else min(w * 0.075, 28.0)
+    pinch_r = 0.0 if (r_tr == (0, 0) and r_br == (0, 0)) else min(w * 0.075, 28.0)
+    if ry is None:
+        ry = rx
+    # Build smooth pear contour with wider bottom belly and lighter narrower top
+    base_box = squircle(x0, y0, x1, y1, rx=rx, ry=ry, k=0.58, r_tl=r_tl, r_tr=r_tr, r_br=r_br, r_bl=r_bl)
+    if pinch_l == 0.0 and pinch_r == 0.0:
+        return base_box
+    # Smoothly flare bottom + taper top via clean union of lower full-width squircle and upper slightly narrower squircle
+    ym = y0 + h * 0.44
+    lower = squircle(x0, y0, x1, ym + ry * 0.65, rx=rx, ry=ry * 0.92, k=0.60, r_tl=(rx * 0.9, ry * 0.8), r_tr=(rx * 0.9, ry * 0.8), r_br=r_br, r_bl=r_bl)
+    upper = squircle(x0 + pinch_l, ym - ry * 0.35, x1 - pinch_r, y1, rx=max(rx - (pinch_l + pinch_r) * 0.4, 24.0), ry=ry, k=0.55, r_tl=r_tl, r_tr=r_tr, r_br=(rx * 0.8, ry * 0.7), r_bl=(rx * 0.8, ry * 0.7))
+    return union_all([lower, upper])
 
 
 def bowl_box(
@@ -275,14 +347,27 @@ def bowl_box(
     rx: float,
     ry: float | None = None,
     k: float = 0.60,
-    octagonal: bool = False,
+    bowl_style: str = "squircle",
     r_tl: tuple[float, float] | None = None,
     r_tr: tuple[float, float] | None = None,
     r_br: tuple[float, float] | None = None,
     r_bl: tuple[float, float] | None = None,
 ) -> pathops.Path:
-    if octagonal:
+    w, h = x1 - x0, y1 - y0
+    if ry is None:
+        ry = rx
+    if bowl_style == "octagonal":
         return chamfer_box(x0, y0, x1, y1, rx, ry, r_tl=r_tl, r_tr=r_tr, r_br=r_br, r_bl=r_bl)
+    elif bowl_style == "gravity":
+        return gravity_pear_box(x0, y0, x1, y1, rx, ry, r_tl=r_tl, r_tr=r_tr, r_br=r_br, r_bl=r_bl)
+    elif bowl_style == "round":
+        rrx = min(w * 0.50, rx * 1.38)
+        rry = min(h * 0.495, ry * 1.48)
+        return squircle(x0, y0, x1, y1, rx=rrx, ry=rry, k=0.55228475, r_tl=r_tl, r_tr=r_tr, r_br=r_br, r_bl=r_bl)
+    elif bowl_style == "eurostile":
+        erx = min(w * 0.26, rx * 0.54)
+        ery = min(h * 0.25, ry * 0.52)
+        return squircle(x0, y0, x1, y1, rx=erx, ry=ery, k=0.80, r_tl=r_tl, r_tr=r_tr, r_br=r_br, r_bl=r_bl)
     return squircle(x0, y0, x1, y1, rx, ry, k=k, r_tl=r_tl, r_tr=r_tr, r_br=r_br, r_bl=r_bl)
 
 
@@ -296,8 +381,9 @@ def oval_ring(
     rx: float | None = None,
     ry: float | None = None,
     k: float = 0.60,
-    octagonal: bool = False,
+    bowl_style: str = "squircle",
     sh_bot: float | None = None,
+    sh_top: float | None = None,
 ) -> pathops.Path:
     w, h = x1 - x0, y1 - y0
     if rx is None:
@@ -305,18 +391,48 @@ def oval_ring(
     if ry is None:
         ry = min(h * 0.40, rx * 1.12)
     sb = sh if sh_bot is None else sh_bot
-    outer = bowl_box(x0, y0, x1, y1, rx=rx, ry=ry, k=k, octagonal=octagonal)
-    if octagonal:
-        # Preserve parallel 45-degree chamfer wall thickness
+    st = sh if sh_top is None else sh_top
+
+    outer = bowl_box(x0, y0, x1, y1, rx=rx, ry=ry, k=k, bowl_style=bowl_style)
+    if bowl_style == "octagonal":
         c_out = min(rx * 0.72, ry * 0.72, w * 0.44, h * 0.44)
         c_in = max(c_out - (sv + sh) * 0.24, 14.0)
-        inner = chamfer_box(x0 + sv, y0 + sb, x1 - sv, y1 - sh, rx=c_in / 0.72, ry=c_in / 0.72)
-    else:
-        irx = max(rx - sv * 0.96, 16.0)
-        iry_t = max(ry - sh * 0.96, 16.0)
-        iry_b = max(ry - sb * 0.96, 16.0)
+        inner = chamfer_box(x0 + sv, y0 + sb, x1 - sv, y1 - st, rx=c_in / 0.72, ry=c_in / 0.72)
+    elif bowl_style == "gravity":
+        # OpenDyslexic-style pear counter shifted noticeably upward so bottom is dramatically heavy!
+        sv_top = sv * 0.80
+        pinch = min(w * 0.055, 22.0)
+        irx = max(rx - sv * 0.90, 18.0)
+        iry_t = max(ry - st * 0.92, 18.0)
+        iry_b = max(ry - sb * 0.85, 16.0)
         inner = squircle(
-            x0 + sv, y0 + sb, x1 - sv, y1 - sh,
+            x0 + sv_top + pinch * 0.45, y0 + sb, x1 - sv_top - pinch * 0.45, y1 - st,
+            rx=irx, ry=iry_t, k=0.56,
+            r_bl=(irx, iry_b), r_br=(irx, iry_b),
+            r_tl=(irx, iry_t), r_tr=(irx, iry_t),
+        )
+    elif bowl_style == "round":
+        iw, ih = max(w - 2.0 * sv, 24.0), max(h - sb - st, 24.0)
+        irx, iry = iw * 0.50, ih * 0.495
+        inner = squircle(x0 + sv, y0 + sb, x1 - sv, y1 - st, rx=irx, ry=iry, k=0.55228475)
+    elif bowl_style == "eurostile":
+        erx = min(w * 0.26, rx * 0.54)
+        ery = min(h * 0.25, ry * 0.52)
+        irx = max(erx - sv * 0.72, 10.0)
+        iry_t = max(ery - st * 0.72, 10.0)
+        iry_b = max(ery - sb * 0.72, 10.0)
+        inner = squircle(
+            x0 + sv, y0 + sb, x1 - sv, y1 - st,
+            rx=irx, ry=iry_t, k=0.76,
+            r_bl=(irx, iry_b), r_br=(irx, iry_b),
+            r_tl=(irx, iry_t), r_tr=(irx, iry_t),
+        )
+    else:
+        irx = max(rx - sv * 0.94, 16.0)
+        iry_t = max(ry - st * 0.94, 16.0)
+        iry_b = max(ry - sb * 0.94, 16.0)
+        inner = squircle(
+            x0 + sv, y0 + sb, x1 - sv, y1 - st,
             rx=irx, ry=iry_t, k=k * 0.94,
             r_bl=(irx, iry_b), r_br=(irx, iry_b),
             r_tl=(irx, iry_t), r_tr=(irx, iry_t),
@@ -329,29 +445,24 @@ def circle(cx: float, cy: float, r: float, k: float = 0.55228475) -> pathops.Pat
 
 
 def dot_styled(cx: float, cy: float, diameter: float, style: str = "circle") -> pathops.Path:
-    """Signature punctuation dot geometry per font family."""
     r = diameter * 0.50
     if style == "round_soft":
         return circle(cx, cy, r * 1.06)
     elif style == "diamond":
-        # Crisp 45-degree arcane diamond (Runewake Mono)
-        dr = r * 1.18
+        dr = r * 1.22
         return polygon([(cx, cy + dr), (cx + dr, cy), (cx, cy - dr), (cx - dr, cy)])
     elif style == "octagon":
-        # True 8-sided beveled HUD dot (Voidframe Mono)
         return chamfer_box(cx - r * 1.04, cy - r * 1.04, cx + r * 1.04, cy + r * 1.04, rx=r * 0.85, ry=r * 0.85)
+    elif style == "square":
+        sr = r * 0.94
+        return squircle(cx - sr, cy - sr, cx + sr, cy + sr, rx=sr * 0.24, ry=sr * 0.24, k=0.75)
     elif style == "pill":
-        # Sleek vertical stadium pill matching 500u condensed rhythm (Warpwell Mono)
-        rx = r * 0.86
-        ry = r * 1.16
+        rx, ry = r * 0.84, r * 1.18
         return squircle(cx - rx, cy - ry, cx + rx, cy + ry, rx=rx * 0.92, ry=rx * 0.92, k=0.58)
     elif style == "lozenge":
-        # Tall faceted crystal lozenge matching high-contrast editorial look (Pyrelith Mono)
-        rx = r * 0.94
-        ry = r * 1.24
+        rx, ry = r * 0.92, r * 1.28
         return polygon([(cx, cy + ry), (cx + rx, cy), (cx, cy - ry), (cx - rx, cy)])
-    else:
-        return circle(cx, cy, r)
+    return circle(cx, cy, r)
 
 
 def stroke_aniso(
@@ -419,50 +530,56 @@ def arch_top_right(
     ry: float,
     k: float = 0.60,
     join_drop: float = 44.0,
-    octagonal: bool = False,
+    bowl_style: str = "squircle",
 ) -> pathops.Path:
-    outer = bowl_box(
-        x_left, y_bot, x_right, y_top,
-        rx=rx, ry=ry, k=k, octagonal=octagonal,
-        r_bl=(0, 0), r_br=(0, 0),
-        r_tl=(rx * 0.90, ry * 0.96),
-        r_tr=(rx, ry),
-    )
-    if octagonal:
-        c_out = min(rx * 0.72, ry * 0.72, (x_right - x_left) * 0.44, (y_top - y_bot) * 0.44)
+    w = x_right - x_left
+    h = y_top - y_bot
+    if bowl_style == "round":
+        rrx = min(w * 0.50, rx * 1.32)
+        rry = min(h * 0.48, ry * 1.28)
+        outer = squircle(x_left, y_bot, x_right, y_top, rx=rrx, ry=rry, k=0.55228475, r_bl=(0, 0), r_br=(0, 0), r_tl=(rrx * 0.92, rry * 0.96), r_tr=(rrx, rry))
+        irx = max(rrx - sv * 0.94, 16.0)
+        iry = max(rry - sh * 0.94, 16.0)
+        inner = squircle(x_left + sv, y_bot - 40.0, x_right - sv, y_top - sh, rx=irx, ry=iry, k=0.55228475, r_bl=(0, 0), r_br=(0, 0), r_tl=(irx * 0.92, iry * 0.95), r_tr=(irx, iry))
+    elif bowl_style == "eurostile":
+        erx = min(w * 0.30, rx * 0.62)
+        ery = min(h * 0.28, ry * 0.60)
+        outer = squircle(x_left, y_bot, x_right, y_top, rx=erx, ry=ery, k=0.78, r_bl=(0, 0), r_br=(0, 0), r_tl=(erx * 0.88, ery * 0.94), r_tr=(erx, ery))
+        irx = max(erx - sv * 0.78, 12.0)
+        iry = max(ery - sh * 0.78, 12.0)
+        inner = squircle(x_left + sv, y_bot - 40.0, x_right - sv, y_top - sh, rx=irx, ry=iry, k=0.72, r_bl=(0, 0), r_br=(0, 0), r_tl=(irx * 0.88, iry * 0.94), r_tr=(irx, iry))
+    elif bowl_style == "octagonal":
+        outer = chamfer_box(x_left, y_bot, x_right, y_top, rx=rx, ry=ry, r_bl=(0, 0), r_br=(0, 0), r_tl=(rx * 0.90, ry * 0.96), r_tr=(rx, ry))
+        c_out = min(rx * 0.72, ry * 0.72, w * 0.44, h * 0.44)
         c_in = max(c_out - (sv + sh) * 0.24, 14.0) / 0.72
-        inner = chamfer_box(
-            x_left + sv, y_bot - 40.0, x_right - sv, y_top - sh,
-            rx=c_in, ry=c_in,
-            r_bl=(0, 0), r_br=(0, 0),
-            r_tl=(c_in * 0.88, c_in * 0.88),
-            r_tr=(c_in, c_in),
-        )
+        inner = chamfer_box(x_left + sv, y_bot - 40.0, x_right - sv, y_top - sh, rx=c_in, ry=c_in, r_bl=(0, 0), r_br=(0, 0), r_tl=(c_in * 0.88, c_in * 0.88), r_tr=(c_in, c_in))
     else:
+        outer = squircle(x_left, y_bot, x_right, y_top, rx=rx, ry=ry, k=k, r_bl=(0, 0), r_br=(0, 0), r_tl=(rx * 0.90, ry * 0.96), r_tr=(rx, ry))
         irx = max(rx - sv * 0.95, 16.0)
         iry = max(ry - sh * 0.95, 16.0)
-        inner = squircle(
-            x_left + sv, y_bot - 40.0, x_right - sv, y_top - sh,
-            rx=irx, ry=iry, k=k * 0.94,
-            r_bl=(0, 0), r_br=(0, 0),
-            r_tl=(irx * 0.90, iry * 0.95),
-            r_tr=(irx, iry),
-        )
+        inner = squircle(x_left + sv, y_bot - 40.0, x_right - sv, y_top - sh, rx=irx, ry=iry, k=k * 0.94, r_bl=(0, 0), r_br=(0, 0), r_tl=(irx * 0.90, iry * 0.95), r_tr=(irx, iry))
     arch = diff(outer, inner)
     cut_left = rect(x_left - 20.0, y_bot - 50.0, x_left + sv * 0.92, y_top - ry - join_drop)
     return diff(arch, cut_left)
 
 
-def slab_foot(x_left: float, x_right: float, y: float, sh: float, ext_l: float, ext_r: float, top: bool = False) -> pathops.Path:
-    """Crisp geometric slab serif attached to a vertical stem."""
-    h = sh * 0.86
+def slab_foot(x_left: float, x_right: float, y: float, sh: float, ext_l: float, ext_r: float, top: bool = False, soft: bool = False) -> pathops.Path:
+    h = sh * 0.88
     if top:
-        return rect(x_left - ext_l, y - h, x_right + ext_r, y)
-    return rect(x_left - ext_l, y, x_right + ext_r, y + h)
+        return pill_rect(x_left - ext_l, y - h, x_right + ext_r, y, r=h * 0.46) if soft else rect(x_left - ext_l, y - h, x_right + ext_r, y)
+    return pill_rect(x_left - ext_l, y, x_right + ext_r, y + h, r=h * 0.46) if soft else rect(x_left - ext_l, y, x_right + ext_r, y + h)
+
+
+def wedge_spur(x_left: float, y_top: float, sv: float, sh: float, ext: float = 54.0) -> pathops.Path:
+    """Sharp triangular Didone/chiseled wedge spur on top-left of stems (Pyrelith Mono)."""
+    return polygon([
+        (x_left - ext, y_top - sh * 0.25),
+        (x_left + sv * 0.35, y_top),
+        (x_left + sv * 0.35, y_top - sh * 1.45),
+    ])
 
 
 def inktrap_wedge(cx: float, cy: float, w: float, h: float, pointing_up: bool = True) -> pathops.Path:
-    """Subtle optical inktrap notch carved into acute diagonal junctions (Pyrelith Mono)."""
     if pointing_up:
         return polygon([(cx - w * 0.5, cy), (cx + w * 0.5, cy), (cx, cy + h)])
     return polygon([(cx - w * 0.5, cy), (cx + w * 0.5, cy), (cx, cy - h)])

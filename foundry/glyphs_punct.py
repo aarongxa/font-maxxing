@@ -123,9 +123,9 @@ def build_percent(s: StyleConfig) -> pathops.Path:
     slash = G.diag_bar(L + 44.0 * s.wx, -10.0, R - 44.0 * s.wx, cap + 10.0, t, "horizontal")
     r_out = 102.0 * min(1.0, s.wx * 1.05)
     rsv, rsh = s.sv * 0.78, s.sh * 0.78
-    octa = s.profile.is_octagonal
-    tl = G.oval_ring(L, cap - 2.0 * r_out, L + 2.0 * r_out, cap, rsv, rsh, rx=r_out * 0.90, ry=r_out * 0.90, k=s.super_k, octagonal=octa)
-    br = G.oval_ring(R - 2.0 * r_out, 0.0, R, 2.0 * r_out, rsv, rsh, rx=r_out * 0.90, ry=r_out * 0.90, k=s.super_k, octagonal=octa)
+    bs = s.profile.bowl_style
+    tl = G.oval_ring(L, cap - 2.0 * r_out, L + 2.0 * r_out, cap, rsv, rsh, rx=r_out * 0.90, ry=r_out * 0.90, k=s.super_k, bowl_style=bs)
+    br = G.oval_ring(R - 2.0 * r_out, 0.0, R, 2.0 * r_out, rsv, rsh, rx=r_out * 0.90, ry=r_out * 0.90, k=s.super_k, bowl_style=bs)
     return _finish(G.union_all([slash, tl, br]), s)
 
 
@@ -371,12 +371,12 @@ def build_at(s: StyleConfig) -> pathops.Path:
     R = s.advance - L
     mx = s.mid_x
     sv, sh = s.sv * 0.78, s.sh * 0.78
-    k, octa = s.super_k, s.profile.is_octagonal
+    k, bs = s.super_k, s.profile.bowl_style
     y0, y1 = -105.0, 715.0
-    wrap = G.diff(G.oval_ring(L, y0, R, y1, sv, sh, rx=225.0 * s.wx, ry=255.0, k=k, octagonal=octa), G.rect(mx + 60.0 * s.wx, y0 - 20.0, R + 40.0, 145.0))
+    wrap = G.diff(G.oval_ring(L, y0, R, y1, sv, sh, rx=225.0 * s.wx, ry=255.0, k=k, bowl_style=bs), G.rect(mx + 60.0 * s.wx, y0 - 20.0, R + 40.0, 145.0))
     il, ir = L + sv + 48.0 * s.wx, R - sv - 48.0 * s.wx
     iy0, iy1 = 138.0, 505.0
-    inner_a = G.oval_ring(il, iy0, ir, iy1, sv * 0.96, sh * 0.94, rx=110.0 * s.wx, ry=112.0, k=k, octagonal=octa)
+    inner_a = G.oval_ring(il, iy0, ir, iy1, sv * 0.96, sh * 0.94, rx=110.0 * s.wx, ry=112.0, k=k, bowl_style=bs)
     conn_cl = G.cubic_chain(
         (ir - sv * 0.48, iy1 - 22.0),
         [
@@ -511,7 +511,7 @@ def build_periodcentered(s: StyleConfig) -> pathops.Path:
 def build_degree(s: StyleConfig) -> pathops.Path:
     r = 102.0 * min(1.0, s.wx * 1.05)
     cy = s.cap_height - r - 8.0
-    return _finish(G.oval_ring(s.mid_x - r, cy - r, s.mid_x + r, cy + r, s.hair * 1.05, s.hair * 1.05, rx=r * 0.92, ry=r * 0.92, k=0.5523, octagonal=s.profile.is_octagonal), s)
+    return _finish(G.oval_ring(s.mid_x - r, cy - r, s.mid_x + r, cy + r, s.hair * 1.05, s.hair * 1.05, rx=r * 0.92, ry=r * 0.92, k=0.5523, bowl_style=s.profile.bowl_style), s)
 
 
 def build_check(s: StyleConfig) -> pathops.Path:
@@ -561,7 +561,7 @@ def _accent_tilde(s: StyleConfig, y_base: float) -> pathops.Path:
 def _accent_ring(s: StyleConfig, y_base: float) -> pathops.Path:
     mx, r = s.mid_x, 74.0 * min(1.0, s.wx * 1.05)
     cy = y_base + r + 12.0
-    return _finish(G.oval_ring(mx - r, cy - r, mx + r, cy + r, s.hair * 0.95, s.hair * 0.95, rx=r * 0.9, ry=r * 0.9, k=0.5523, octagonal=s.profile.is_octagonal), s)
+    return _finish(G.oval_ring(mx - r, cy - r, mx + r, cy + r, s.hair * 0.95, s.hair * 0.95, rx=r * 0.9, ry=r * 0.9, k=0.5523, bowl_style=s.profile.bowl_style), s)
 
 
 def _dotless_i(s: StyleConfig) -> pathops.Path:

@@ -1,4 +1,4 @@
-"""Full FontTools verification suite across all 9 Nerd Font families."""
+"""Full FontTools verification suite across all 14 Font-Maxxing Nerd Font families."""
 
 from __future__ import annotations
 
@@ -8,21 +8,22 @@ from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
 
-EXPECTED_ADVANCE: dict[str, int] = {
-    "carbon-mono": 540,
-    "jetstream-mono": 600,
-    "kestrel-mono": 600,
-    "duskloom-mono": 600,
-    "runewake-mono": 600,
-    "voidframe-mono": 640,
-    "warpwell-mono": 500,
-    "pyrelith-mono": 620,
-    "emberfen-mono": 600,
-    "gravhelm-mono": 630,
-    "tachylux-mono": 620,
-    "exospan-mono": 660,
-    "navdeck-mono": 640,
-    "veloflux-mono": 620,
+# slug -> (expected_advance, expected_style_count)
+EXPECTED_FAMILIES: dict[str, tuple[int, int]] = {
+    "carbon-mono":    (540, 6),
+    "jetstream-mono": (600, 6),
+    "kestrel-mono":   (600, 6),
+    "duskloom-mono":  (610, 8),
+    "runewake-mono":  (610, 8),
+    "voidframe-mono": (650, 8),
+    "warpwell-mono":  (470, 8),
+    "pyrelith-mono":  (620, 8),
+    "emberfen-mono":  (610, 8),
+    "gravhelm-mono":  (650, 8),
+    "tachylux-mono":  (615, 8),
+    "exospan-mono":   (720, 8),
+    "navdeck-mono":   (660, 8),
+    "veloflux-mono":  (630, 8),
 }
 
 NF_CHECKPOINTS: dict[str, int] = {
@@ -44,7 +45,7 @@ NF_CHECKPOINTS: dict[str, int] = {
 }
 
 
-def audit_family(slug: str, expected_adv: int) -> tuple[int, list[str]]:
+def audit_family(slug: str, expected_adv: int, expected_styles: int) -> tuple[int, list[str]]:
     fdir = ROOT / "fonts" / slug / "dist"
     errors: list[str] = []
     checked = 0
@@ -54,10 +55,10 @@ def audit_family(slug: str, expected_adv: int) -> tuple[int, list[str]]:
         woff2_dir = fdir / variant / "woff2"
         ttfs = sorted(ttf_dir.glob("*.ttf"))
         woff2s = sorted(woff2_dir.glob("*.woff2"))
-        if len(ttfs) != 6:
-            errors.append(f"{slug}/{variant}: expected 6 TTFs, found {len(ttfs)}")
-        if len(woff2s) != 6:
-            errors.append(f"{slug}/{variant}: expected 6 WOFF2s, found {len(woff2s)}")
+        if len(ttfs) != expected_styles:
+            errors.append(f"{slug}/{variant}: expected {expected_styles} TTFs, found {len(ttfs)}")
+        if len(woff2s) != expected_styles:
+            errors.append(f"{slug}/{variant}: expected {expected_styles} WOFF2s, found {len(woff2s)}")
 
         for ttf_path in ttfs:
             checked += 1
@@ -97,11 +98,11 @@ def audit_family(slug: str, expected_adv: int) -> tuple[int, list[str]]:
 def main() -> None:
     total_checked = 0
     all_errors: list[str] = []
-    for slug, adv in EXPECTED_ADVANCE.items():
-        n, errs = audit_family(slug, adv)
+    for slug, (adv, styles) in EXPECTED_FAMILIES.items():
+        n, errs = audit_family(slug, adv, styles)
         total_checked += n
         status = "PASS" if not errs else f"FAIL ({len(errs)})"
-        print(f"  [{status}] {slug:16s} | adv={adv}u | {n} patched TTFs + {n} WOFF2s verified")
+        print(f"  [{status}] {slug:16s} | adv={adv}u | {styles} styles | {n} patched TTFs + {n} WOFF2s verified")
         all_errors.extend(errs)
 
     if all_errors:
@@ -110,7 +111,7 @@ def main() -> None:
             print(f"  - {e}", file=sys.stderr)
         sys.exit(1)
 
-    print(f"\nALL {total_checked} Nerd Font TTFs (+ {total_checked} WOFF2s) across {len(EXPECTED_ADVANCE)} families PASSED 100%.")
+    print(f"\nALL {total_checked} Nerd Font TTFs (+ {total_checked} WOFF2s) across {len(EXPECTED_FAMILIES)} families PASSED 100%.")
 
 
 if __name__ == "__main__":

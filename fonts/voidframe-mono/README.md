@@ -1,13 +1,14 @@
 # Voidframe Mono
 
-**Genre / Aesthetic:** Sci-Fi / Orbital Bridge HUD  
-A wide, precision-machined sci-fi terminal typeface built on 45-degree chamfered octagonal geometry, hexagonal-cut dots, angular command braces, slashed zero, and crisp 10-degree tactical italics across a spacious 640-unit cell.
+**Genre / Aesthetic:** Sci-Fi / Orbital Bridge Octagonal HUD  
+A wide, heavy-presence sci-fi terminal typeface engineered with low-slung 692 cap height, hard 45-degree chamfered octagonal polygon geometry on every curved letter and digit, octagonal HUD dots, angular command braces, and tactical 10-degree italics.
 
 ## Specifications
 
-- **Cell Grid:** `640 × 1200` on `1000` UPM (`lineGap = 0`, `USE_TYPO_METRICS`)
-- **Vertical Metrics:** `x-height = 560`, `cap-height = 735`, `ascender = 755`, `descender = -225`
-- **Optical Contrast:** `sh / sv = 0.90` (`Regular sv = 86`, `Medium = 103`, `Bold = 130`)
+- **Cell Grid:** `650 × 1200` on `1000` UPM (`lineGap = 0`, `USE_TYPO_METRICS`)
+- **Vertical Metrics:** `x-height = 535`, `cap-height = 692`, `ascender = 735`, `descender = -222`
+- **Retina / 4K / UHD Thickness Ladder (8 Styles):** `Regular` (400, `sv=96`), `Medium` (500, `sv=112`), `SemiBold` (600, `sv=128`), `Bold` (700, `sv=146`), plus true `10°` Italics for all 4 weights
+- **Optical Contrast:** `sh / sv = 0.92` (`bottom_weight = 1.00×`)
 - **Signature Geometry:** `octagonal` bowls, `chamfer` terminals, `octagon` dots, `hooked` 7, `single`-story `g`, `10°` true italics
 - **Zero Style:** `slashed` zero default (`+zero` / `+ss01` switches to `dotted`)
 - **Programming Ligatures (`calt`):** 37 monospace cell-preserving ligatures (`->`, `<-`, `=>`, `===`, `!==`, `<=`, `>=`, `|>`, `<|`, `:=`, `::`, `&&`, `||`, `**`, `!!`, `??`, `?.`, `//`, `/*`, `*/`, `<!--`, `...`, and more)

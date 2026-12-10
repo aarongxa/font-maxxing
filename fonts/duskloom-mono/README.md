@@ -1,14 +1,15 @@
 # Duskloom Mono
 
-**Genre / Aesthetic:** Fantasy / Cozy-Arcane  
-A warm, soft-rounded coding and terminal monospace typeface inspired by twilight lantern-lit studies, featuring pill-rounded stroke terminals, gentle superellipse bowls, oval-dotted zero, and flowing 12-degree cursive italics.
+**Genre / Aesthetic:** Fantasy / Cozy-Arcane Pill-Rounded  
+A lush, Retina-weighted soft-rounded coding typeface built on pure circular bowls, full semicircular pill stroke terminals on every open stem and bar, upright single-story a, and expressive 12-degree cursive italics.
 
 ## Specifications
 
-- **Cell Grid:** `600 × 1200` on `1000` UPM (`lineGap = 0`, `USE_TYPO_METRICS`)
-- **Vertical Metrics:** `x-height = 545`, `cap-height = 725`, `ascender = 755`, `descender = -230`
-- **Optical Contrast:** `sh / sv = 0.93` (`Regular sv = 83`, `Medium = 99`, `Bold = 125`)
-- **Signature Geometry:** `squircle` bowls, `rounded` terminals, `round_soft` dots, `curved` 7, `single`-story `g`, `12°` true italics
+- **Cell Grid:** `610 × 1200` on `1000` UPM (`lineGap = 0`, `USE_TYPO_METRICS`)
+- **Vertical Metrics:** `x-height = 540`, `cap-height = 725`, `ascender = 760`, `descender = -232`
+- **Retina / 4K / UHD Thickness Ladder (8 Styles):** `Regular` (400, `sv=94`), `Medium` (500, `sv=108`), `SemiBold` (600, `sv=124`), `Bold` (700, `sv=142`), plus true `12°` Italics for all 4 weights
+- **Optical Contrast:** `sh / sv = 0.95` (`bottom_weight = 1.00×`)
+- **Signature Geometry:** `round` bowls, `rounded` terminals, `round_soft` dots, `curved` 7, `single`-story `g`, `12°` true italics
 - **Zero Style:** `dotted` zero default (`+zero` / `+ss01` switches to `slashed`)
 - **Programming Ligatures (`calt`):** 37 monospace cell-preserving ligatures (`->`, `<-`, `=>`, `===`, `!==`, `<=`, `>=`, `|>`, `<|`, `:=`, `::`, `&&`, `||`, `**`, `!!`, `??`, `?.`, `//`, `/*`, `*/`, `<!--`, `...`, and more)
 - **Nerd Fonts v3.5+ Compatible:** Full 11,200+ glyph Nerd Font coverage (Powerline, Powerline Extra, Devicons, Seti-UI, Font Awesome, Material Design Icons, Codicons, Octicons, Weather, Font Logos, IEC Power) in both:

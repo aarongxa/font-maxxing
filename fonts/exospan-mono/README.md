@@ -1,14 +1,15 @@
 # Exospan Mono
 
-**Genre / Aesthetic:** Sci-Fi / Anti-Crowding Wide  
-An airy, anti-crowding monospace typeface built on a spacious 660-unit cell with generous 84-unit side bearings to reduce visual crowding and line-tracking fatigue, paired with soft rounded terminals, anti-mirroring letterforms, and bold code punctuation.
+**Genre / Aesthetic:** Sci-Fi / Wide Soft-Slab Anti-Crowding  
+An ultra-spacious 720-unit anti-crowding monospace with 114-unit side bearings and gentle pill-rounded tracking slabs that guide the eye horizontally across wide lines while eliminating visual crowding and harsh glare on 4K/UHD monitors.
 
 ## Specifications
 
-- **Cell Grid:** `660 × 1200` on `1000` UPM (`lineGap = 0`, `USE_TYPO_METRICS`)
-- **Vertical Metrics:** `x-height = 535`, `cap-height = 740`, `ascender = 780`, `descender = -245`
-- **Optical Contrast:** `sh / sv = 0.92` (`Regular sv = 82`, `Medium = 98`, `Bold = 124`)
-- **Signature Geometry:** `squircle` bowls, `rounded` terminals, `round_soft` dots, `curved` 7, `single`-story `g`, `9°` true italics
+- **Cell Grid:** `720 × 1200` on `1000` UPM (`lineGap = 0`, `USE_TYPO_METRICS`)
+- **Vertical Metrics:** `x-height = 532`, `cap-height = 740`, `ascender = 784`, `descender = -246`
+- **Retina / 4K / UHD Thickness Ladder (8 Styles):** `Regular` (400, `sv=90`), `Medium` (500, `sv=104`), `SemiBold` (600, `sv=120`), `Bold` (700, `sv=138`), plus true `9°` Italics for all 4 weights
+- **Optical Contrast:** `sh / sv = 0.92` (`bottom_weight = 1.08×`)
+- **Signature Geometry:** `round` bowls, `rounded` terminals, `round_soft` dots, `curved` 7, `single`-story `g`, `9°` true italics
 - **Zero Style:** `slashed` zero default (`+zero` / `+ss01` switches to `dotted`)
 - **Programming Ligatures (`calt`):** 37 monospace cell-preserving ligatures (`->`, `<-`, `=>`, `===`, `!==`, `<=`, `>=`, `|>`, `<|`, `:=`, `::`, `&&`, `||`, `**`, `!!`, `??`, `?.`, `//`, `/*`, `*/`, `<!--`, `...`, and more)
 - **Nerd Fonts v3.5+ Compatible:** Full 11,200+ glyph Nerd Font coverage (Powerline, Powerline Extra, Devicons, Seti-UI, Font Awesome, Material Design Icons, Codicons, Octicons, Weather, Font Logos, IEC Power) in both:

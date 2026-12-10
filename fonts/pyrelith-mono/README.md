@@ -1,13 +1,14 @@
 # Pyrelith Mono
 
-**Genre / Aesthetic:** Science-Fantasy / Obsidian Editorial  
-A high-contrast editorial terminal typeface pairing bold vertical stems with crisp modulated horizontals (0.73 contrast), optical inktrap vertex notches, faceted lozenge dots, European crossed 7, and hairline-slashed zero in a relaxed 620-unit grid.
+**Genre / Aesthetic:** Science-Fantasy / High-Contrast Didone Editorial  
+A striking high-contrast editorial coding typeface pairing bold 106-unit vertical stems against razor-crisp 0.48-ratio horizontals, sharp triangular wedge spurs, optical inktrap vertex cutouts, faceted lozenge dots, and European crossed 7.
 
 ## Specifications
 
 - **Cell Grid:** `620 × 1200` on `1000` UPM (`lineGap = 0`, `USE_TYPO_METRICS`)
-- **Vertical Metrics:** `x-height = 530`, `cap-height = 745`, `ascender = 768`, `descender = -230`
-- **Optical Contrast:** `sh / sv = 0.73` (`Regular sv = 92`, `Medium = 108`, `Bold = 134`)
+- **Vertical Metrics:** `x-height = 525`, `cap-height = 755`, `ascender = 782`, `descender = -234`
+- **Retina / 4K / UHD Thickness Ladder (8 Styles):** `Regular` (400, `sv=106`), `Medium` (500, `sv=120`), `SemiBold` (600, `sv=134`), `Bold` (700, `sv=150`), plus true `10°` Italics for all 4 weights
+- **Optical Contrast:** `sh / sv = 0.48` (`bottom_weight = 1.00×`)
 - **Signature Geometry:** `chiseled` bowls, `chisel` terminals, `lozenge` dots, `crossed` 7, `single`-story `g`, `10°` true italics
 - **Zero Style:** `slashed` zero default (`+zero` / `+ss01` switches to `dotted`)
 - **Programming Ligatures (`calt`):** 37 monospace cell-preserving ligatures (`->`, `<-`, `=>`, `===`, `!==`, `<=`, `>=`, `|>`, `<|`, `:=`, `::`, `&&`, `||`, `**`, `!!`, `??`, `?.`, `//`, `/*`, `*/`, `<!--`, `...`, and more)

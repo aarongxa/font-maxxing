@@ -155,7 +155,7 @@ def _configure_metadata(fb: FontBuilder, s: StyleConfig) -> None:
         panose={
             "bFamilyType": 2,
             "bSerifStyle": 8 if prof.has_slabs else 11,
-            "bWeight": 5 if s.weight_class == 400 else (6 if s.weight_class == 500 else 8),
+            "bWeight": {400: 5, 500: 6, 600: 7, 700: 8}.get(s.weight_class, 5),
             "bProportion": 9,  # MONOSPACED
             "bContrast": 5 if prof.sh_ratio <= 0.75 else 2,
             "bStrokeVariation": 2,
@@ -240,7 +240,8 @@ def _write_readme(prof: FontProfile, font_dir: Path) -> None:
 
 - **Cell Grid:** `{prof.advance} × 1200` on `1000` UPM (`lineGap = 0`, `USE_TYPO_METRICS`)
 - **Vertical Metrics:** `x-height = {int(prof.x_height)}`, `cap-height = {int(prof.cap_height)}`, `ascender = {int(prof.ascender)}`, `descender = {int(prof.descender)}`
-- **Optical Contrast:** `sh / sv = {prof.sh_ratio:.2f}` (`Regular sv = {int(prof.regular_sv)}`, `Medium = {int(prof.medium_sv)}`, `Bold = {int(prof.bold_sv)}`)
+- **Retina / 4K / UHD Thickness Ladder (8 Styles):** `Regular` (400, `sv={int(prof.regular_sv)}`), `Medium` (500, `sv={int(prof.medium_sv)}`), `SemiBold` (600, `sv={int(prof.semibold_sv)}`), `Bold` (700, `sv={int(prof.bold_sv)}`), plus true `{prof.italic_deg:.0f}°` Italics for all 4 weights
+- **Optical Contrast:** `sh / sv = {prof.sh_ratio:.2f}` (`bottom_weight = {prof.bottom_weight:.2f}×`)
 - **Signature Geometry:** `{prof.bowl_style}` bowls, `{prof.terminal_style}` terminals, `{prof.dot_style}` dots, `{prof.seven_style}` 7, `{prof.g_style}`-story `g`, `{prof.italic_deg:.0f}°` true italics
 - **Zero Style:** `{prof.zero_default}` zero default (`+zero` / `+ss01` switches to `{prof.zero_alt}`)
 - **Programming Ligatures (`calt`):** 37 monospace cell-preserving ligatures (`->`, `<-`, `=>`, `===`, `!==`, `<=`, `>=`, `|>`, `<|`, `:=`, `::`, `&&`, `||`, `**`, `!!`, `??`, `?.`, `//`, `/*`, `*/`, `<!--`, `...`, and more)
