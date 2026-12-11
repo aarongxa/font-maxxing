@@ -178,15 +178,13 @@ def build_all_ligatures(s: StyleConfig) -> dict[str, pathops.Path]:
     gg1 = G.stroke_mono(G.polyline([(W2 - 136.0 - ch_w, OP_Y + ch_h), (W2 - 136.0, OP_Y), (W2 - 136.0 - ch_w, OP_Y - ch_h)]), t, join=pathops.LineJoin.MITER_JOIN, miter_limit=6.0)
     ligs["greater_greater.liga"] = _shift_for_slots(G.union_all([gg1, G.translate(gg1, -428.0, 0.0)]), 2, s)
 
-    # ++ -- ---
+    # ++ (Note: -- and --- remain separate dashes, never merged into an em-dash)
     p1x, p2x = W2 * 0.5 - 210.0, W2 * 0.5 + 210.0
     ligs["plus_plus.liga"] = _shift_for_slots(G.union_all([
         G.bar(96.0, W2 - 96.0, OP_Y, t),
         G.stem(p1x, OP_Y - 196.0, OP_Y + 196.0, t),
         G.stem(p2x, OP_Y - 196.0, OP_Y + 196.0, t),
     ]), 2, s)
-    ligs["hyphen_hyphen.liga"] = _shift_for_slots(G.bar(76.0, W2 - 76.0, OP_Y, t), 2, s)
-    ligs["hyphen_hyphen_hyphen.liga"] = _shift_for_slots(G.bar(68.0, W3 - 68.0, OP_Y, t), 3, s)
 
     # Comments // /* */ <!--
     sl_base = G.diag_bar(0.0, -135.0, 355.0, 770.0, s.sd * 0.94, "horizontal")

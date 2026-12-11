@@ -83,16 +83,6 @@ lookup calt_period_period_period_liga {
     sub LIG LIG period' by period_period_period.liga;
 } calt_period_period_period_liga;
 
-lookup calt_hyphen_hyphen_hyphen_liga {
-    ignore sub hyphen hyphen' hyphen hyphen;
-    ignore sub hyphen' hyphen hyphen hyphen;
-    ignore sub hyphen' hyphen hyphen greater;
-    ignore sub less hyphen' hyphen hyphen;
-    sub hyphen' hyphen hyphen by LIG;
-    sub LIG hyphen' hyphen by LIG;
-    sub LIG LIG hyphen' by hyphen_hyphen_hyphen.liga;
-} calt_hyphen_hyphen_hyphen_liga;
-
 lookup calt_hyphen_greater_liga {
     ignore sub hyphen hyphen' greater;
     ignore sub hyphen' greater greater;
@@ -203,15 +193,6 @@ lookup calt_plus_plus_liga {
     sub LIG plus' by plus_plus.liga;
 } calt_plus_plus_liga;
 
-lookup calt_hyphen_hyphen_liga {
-    ignore sub hyphen hyphen' hyphen;
-    ignore sub hyphen' hyphen hyphen;
-    ignore sub less hyphen' hyphen;
-    ignore sub hyphen' hyphen greater;
-    sub hyphen' hyphen by LIG;
-    sub LIG hyphen' by hyphen_hyphen.liga;
-} calt_hyphen_hyphen_liga;
-
 lookup calt_slash_slash_liga {
     ignore sub slash slash' slash;
     ignore sub slash' slash slash;
@@ -266,7 +247,6 @@ feature calt {
     lookup calt_less_equal_equal_liga;
     lookup calt_colon_colon_equal_liga;
     lookup calt_period_period_period_liga;
-    lookup calt_hyphen_hyphen_hyphen_liga;
     lookup calt_hyphen_greater_liga;
     lookup calt_less_hyphen_liga;
     lookup calt_equal_greater_liga;
@@ -282,7 +262,6 @@ feature calt {
     lookup calt_less_less_liga;
     lookup calt_greater_greater_liga;
     lookup calt_plus_plus_liga;
-    lookup calt_hyphen_hyphen_liga;
     lookup calt_slash_slash_liga;
     lookup calt_slash_asterisk_liga;
     lookup calt_asterisk_slash_liga;

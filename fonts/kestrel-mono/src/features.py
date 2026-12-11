@@ -54,12 +54,6 @@ LIGATURE_SPECS: list[tuple[tuple[str, ...], str, list[str]]] = [
         "ignore sub period period' period period;",
         "ignore sub period' period period period;",
     ]),
-    (("hyphen", "hyphen", "hyphen"), "hyphen_hyphen_hyphen.liga", [
-        "ignore sub hyphen hyphen' hyphen hyphen;",
-        "ignore sub hyphen' hyphen hyphen hyphen;",
-        "ignore sub hyphen' hyphen hyphen greater;",
-        "ignore sub less hyphen' hyphen hyphen;",
-    ]),
 
     # 2-character ligatures
     (("hyphen", "greater"), "hyphen_greater.liga", [
@@ -126,12 +120,6 @@ LIGATURE_SPECS: list[tuple[tuple[str, ...], str, list[str]]] = [
     (("plus", "plus"), "plus_plus.liga", [
         "ignore sub plus plus' plus;",
         "ignore sub plus' plus plus;",
-    ]),
-    (("hyphen", "hyphen"), "hyphen_hyphen.liga", [
-        "ignore sub hyphen hyphen' hyphen;",
-        "ignore sub hyphen' hyphen hyphen;",
-        "ignore sub less hyphen' hyphen;",
-        "ignore sub hyphen' hyphen greater;",
     ]),
     (("slash", "slash"), "slash_slash.liga", [
         "ignore sub slash slash' slash;",

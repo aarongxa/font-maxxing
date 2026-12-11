@@ -236,7 +236,7 @@ def build_all_ligatures(s: StyleConfig) -> dict[str, pathops.Path]:
     gg2 = G.translate(gg1, -475.0, 0.0)
     ligs["greater_greater.liga"] = _shift_for_slots(G.union_all([gg1, gg2]), 2, s)
 
-    # --- ++ and -- and --- ---
+    # --- ++ (Note: -- and --- remain separate dashes, never merged into an em-dash) ---
     # ++ (connected double plus)
     p1x, p2x = W2 * 0.5 - 235.0, W2 * 0.5 + 235.0
     ligs["plus_plus.liga"] = _shift_for_slots(G.union_all([
@@ -244,12 +244,6 @@ def build_all_ligatures(s: StyleConfig) -> dict[str, pathops.Path]:
         G.stem(p1x, OP_Y - 210.0, OP_Y + 210.0, t),
         G.stem(p2x, OP_Y - 210.0, OP_Y + 210.0, t),
     ]), 2, s)
-
-    # -- (sleek unified double dash)
-    ligs["hyphen_hyphen.liga"] = _shift_for_slots(G.bar(88.0, W2 - 88.0, OP_Y, t), 2, s)
-
-    # --- (3-cell continuous dash rule)
-    ligs["hyphen_hyphen_hyphen.liga"] = _shift_for_slots(G.bar(80.0, W3 - 80.0, OP_Y, t), 3, s)
 
     # --- Comments //, /*, */, <!-- ---
     # // (harmonized closer double slash)

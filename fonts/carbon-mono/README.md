@@ -12,7 +12,7 @@ A compact, high-density retro-technical coding and terminal monospace typeface i
   - Architectural 45°-chamfered curly braces (`{` `}`), 5-pointed technical asterisk (`*`), top-hooked straight-leg `7`, and slab-footed `l` / `i`
   - **Dotted zero (`0`) default** with **slashed zero** available via `+zero` / `+ss01`
   - Brisk **true 10° technical italics** (single-story italic `a`, descender-tailed italic `f`, compact beveled exit feet)
-- **34 Programming Ligatures (`calt`)**: Cell-preserving `540u` `LIG` spacer lookups (`->`, `<-`, `=>`, `-->`, `<--`, `<->`, `<=>`, `==>`, `<==`, `==`, `===`, `!=`, `!==`, `<=`, `>=`, `~=`, `|>`, `<|`, `::`, `:=`, `::=`, `<<`, `>>`, `++`, `--`, `---`, `//`, `/*`, `*/`, `<!--`, `...`, `??`, `?.`) with guards keeping `====`, `----`, and `////` intact.
+- **32 Programming Ligatures (`calt`)**: Cell-preserving `540u` `LIG` spacer lookups (`->`, `<-`, `=>`, `-->`, `<--`, `<->`, `<=>`, `==>`, `<==`, `==`, `===`, `!=`, `!==`, `<=`, `>=`, `~=`, `|>`, `<|`, `::`, `:=`, `::=`, `<<`, `>>`, `++`, `//`, `/*`, `*/`, `<!--`, `...`, `??`, `?.`) with `--` and `---` kept as distinct dashes and guards keeping `====`, `----`, and `////` intact.
 - **Complete Terminal / TUI Suite (`660` glyphs)**: Cell-locked `540 × 1200` (`lineGap = 0`, `USE_TYPO_METRICS`) Box Drawing (128), Block Elements (32), Geometric Shapes, Braille Patterns (256), and Powerline symbols (`          –`).
 
 ## Install

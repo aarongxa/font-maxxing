@@ -244,7 +244,7 @@ def _write_readme(prof: FontProfile, font_dir: Path) -> None:
 - **Optical Contrast:** `sh / sv = {prof.sh_ratio:.2f}` (`bottom_weight = {prof.bottom_weight:.2f}×`)
 - **Signature Geometry:** `{prof.bowl_style}` bowls, `{prof.terminal_style}` terminals, `{prof.dot_style}` dots, `{prof.seven_style}` 7, `{prof.g_style}`-story `g`, `{prof.italic_deg:.0f}°` true italics
 - **Zero Style:** `{prof.zero_default}` zero default (`+zero` / `+ss01` switches to `{prof.zero_alt}`)
-- **Programming Ligatures (`calt`):** 37 monospace cell-preserving ligatures (`->`, `<-`, `=>`, `===`, `!==`, `<=`, `>=`, `|>`, `<|`, `:=`, `::`, `&&`, `||`, `**`, `!!`, `??`, `?.`, `//`, `/*`, `*/`, `<!--`, `...`, and more)
+- **Programming Ligatures (`calt`):** 35 monospace cell-preserving ligatures (`->`, `<-`, `=>`, `===`, `!==`, `<=`, `>=`, `|>`, `<|`, `:=`, `::`, `&&`, `||`, `**`, `!!`, `??`, `?.`, `//`, `/*`, `*/`, `<!--`, `...`, and more; `--` and `---` stay distinct dashes for CLI flags & diffs)
 - **Nerd Fonts v3.5+ Compatible:** Full 11,200+ glyph Nerd Font coverage (Powerline, Powerline Extra, Devicons, Seti-UI, Font Awesome, Material Design Icons, Codicons, Octicons, Weather, Font Logos, IEC Power) in both:
   - `dist/nerd-font/ttf/` (`{nf_family}`) — rich icons for Ghostty, Kitty, WezTerm, iTerm2, VS Code
   - `dist/nerd-font-mono/ttf/` (`{nfm_family}`) — strict single-cell icons

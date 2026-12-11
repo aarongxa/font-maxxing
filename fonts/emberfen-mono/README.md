@@ -11,7 +11,7 @@ A serene Renaissance-proportioned humanist coding typeface built on pure circula
 - **Optical Contrast:** `sh / sv = 0.84` (`bottom_weight = 1.00×`)
 - **Signature Geometry:** `round` bowls, `angled` terminals, `circle` dots, `curved` 7, `double`-story `g`, `11°` true italics
 - **Zero Style:** `slashed` zero default (`+zero` / `+ss01` switches to `dotted`)
-- **Programming Ligatures (`calt`):** 37 monospace cell-preserving ligatures (`->`, `<-`, `=>`, `===`, `!==`, `<=`, `>=`, `|>`, `<|`, `:=`, `::`, `&&`, `||`, `**`, `!!`, `??`, `?.`, `//`, `/*`, `*/`, `<!--`, `...`, and more)
+- **Programming Ligatures (`calt`):** 35 monospace cell-preserving ligatures (`->`, `<-`, `=>`, `===`, `!==`, `<=`, `>=`, `|>`, `<|`, `:=`, `::`, `&&`, `||`, `**`, `!!`, `??`, `?.`, `//`, `/*`, `*/`, `<!--`, `...`, and more; `--` and `---` stay distinct dashes for CLI flags & diffs)
 - **Nerd Fonts v3.5+ Compatible:** Full 11,200+ glyph Nerd Font coverage (Powerline, Powerline Extra, Devicons, Seti-UI, Font Awesome, Material Design Icons, Codicons, Octicons, Weather, Font Logos, IEC Power) in both:
   - `dist/nerd-font/ttf/` (`EmberfenMono Nerd Font`) — rich icons for Ghostty, Kitty, WezTerm, iTerm2, VS Code
   - `dist/nerd-font-mono/ttf/` (`EmberfenMono Nerd Font Mono`) — strict single-cell icons

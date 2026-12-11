@@ -11,7 +11,7 @@ An ultra-spacious 720-unit anti-crowding monospace with 114-unit side bearings a
 - **Optical Contrast:** `sh / sv = 0.92` (`bottom_weight = 1.08×`)
 - **Signature Geometry:** `round` bowls, `rounded` terminals, `round_soft` dots, `curved` 7, `single`-story `g`, `9°` true italics
 - **Zero Style:** `slashed` zero default (`+zero` / `+ss01` switches to `dotted`)
-- **Programming Ligatures (`calt`):** 37 monospace cell-preserving ligatures (`->`, `<-`, `=>`, `===`, `!==`, `<=`, `>=`, `|>`, `<|`, `:=`, `::`, `&&`, `||`, `**`, `!!`, `??`, `?.`, `//`, `/*`, `*/`, `<!--`, `...`, and more)
+- **Programming Ligatures (`calt`):** 35 monospace cell-preserving ligatures (`->`, `<-`, `=>`, `===`, `!==`, `<=`, `>=`, `|>`, `<|`, `:=`, `::`, `&&`, `||`, `**`, `!!`, `??`, `?.`, `//`, `/*`, `*/`, `<!--`, `...`, and more; `--` and `---` stay distinct dashes for CLI flags & diffs)
 - **Nerd Fonts v3.5+ Compatible:** Full 11,200+ glyph Nerd Font coverage (Powerline, Powerline Extra, Devicons, Seti-UI, Font Awesome, Material Design Icons, Codicons, Octicons, Weather, Font Logos, IEC Power) in both:
   - `dist/nerd-font/ttf/` (`ExospanMono Nerd Font`) — rich icons for Ghostty, Kitty, WezTerm, iTerm2, VS Code
   - `dist/nerd-font-mono/ttf/` (`ExospanMono Nerd Font Mono`) — strict single-cell icons

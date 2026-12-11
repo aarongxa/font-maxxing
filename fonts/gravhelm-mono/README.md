@@ -11,7 +11,7 @@ A dyslexia-first Retina coding typeface engineered with dramatic 2.25x pear-shap
 - **Optical Contrast:** `sh / sv = 0.88` (`bottom_weight = 2.25×`)
 - **Signature Geometry:** `gravity` bowls, `flat` terminals, `round_soft` dots, `crossed` 7, `single`-story `g`, `8°` true italics
 - **Zero Style:** `slashed` zero default (`+zero` / `+ss01` switches to `dotted`)
-- **Programming Ligatures (`calt`):** 37 monospace cell-preserving ligatures (`->`, `<-`, `=>`, `===`, `!==`, `<=`, `>=`, `|>`, `<|`, `:=`, `::`, `&&`, `||`, `**`, `!!`, `??`, `?.`, `//`, `/*`, `*/`, `<!--`, `...`, and more)
+- **Programming Ligatures (`calt`):** 35 monospace cell-preserving ligatures (`->`, `<-`, `=>`, `===`, `!==`, `<=`, `>=`, `|>`, `<|`, `:=`, `::`, `&&`, `||`, `**`, `!!`, `??`, `?.`, `//`, `/*`, `*/`, `<!--`, `...`, and more; `--` and `---` stay distinct dashes for CLI flags & diffs)
 - **Nerd Fonts v3.5+ Compatible:** Full 11,200+ glyph Nerd Font coverage (Powerline, Powerline Extra, Devicons, Seti-UI, Font Awesome, Material Design Icons, Codicons, Octicons, Weather, Font Logos, IEC Power) in both:
   - `dist/nerd-font/ttf/` (`GravhelmMono Nerd Font`) — rich icons for Ghostty, Kitty, WezTerm, iTerm2, VS Code
   - `dist/nerd-font-mono/ttf/` (`GravhelmMono Nerd Font Mono`) — strict single-cell icons

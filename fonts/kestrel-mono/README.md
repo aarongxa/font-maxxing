@@ -8,7 +8,7 @@ A coding and terminal monospace typeface strongly inspired by **JetBrains Mono**
 - **JetBrains-Inspired Proportions**: `600` advance width on `1000` UPM, tall `550` x-height, `730` cap height, `755` ascenders, optical horizontal/vertical contrast, and superellipse bowls with generous open apertures.
 - **Unmistakable Code Readability**: Default slashed zero (`0`) with optional dotted zero (`+zero` / `+ss01`), distinct `1` / `l` / `I` / `|`, and single-story `g`.
 - **True 9° Italics**: Dedicated single-story italic `a`, descender-tailed italic `f`, and refined curved exit feet on `d, h, i, m, n, u`.
-- **34 Programming Ligatures (`calt`)**: Monospace cell-preserving `LIG` spacer lookups (`->`, `<-`, `=>`, `-->`, `<--`, `<->`, `<=>`, `==>`, `<==`, `==`, `===`, `!=`, `!==`, `<=`, `>=`, `~=`, `|>`, `<|`, `::`, `:=`, `::=`, `<<`, `>>`, `++`, `--`, `---`, `//`, `/*`, `*/`, `<!--`, `...`, `??`, `?.`) with guards keeping `====`, `----`, and `////` intact.
+- **32 Programming Ligatures (`calt`)**: Monospace cell-preserving `LIG` spacer lookups (`->`, `<-`, `=>`, `-->`, `<--`, `<->`, `<=>`, `==>`, `<==`, `==`, `===`, `!=`, `!==`, `<=`, `>=`, `~=`, `|>`, `<|`, `::`, `:=`, `::=`, `<<`, `>>`, `++`, `//`, `/*`, `*/`, `<!--`, `...`, `??`, `?.`) with `--` and `---` kept as distinct dashes and guards keeping `====`, `----`, and `////` intact.
 - **Complete Terminal / TUI Coverage (`660` glyphs)**:
   - All 128 Unicode Box Drawing glyphs (`U+2500–U+257F`, including rounded corners `╭ ╮ ╯ ╰`, light, heavy, double, dashed, and diagonals) locked to `[-250, 950]` vertical cell bounds (`lineGap = 0`, `USE_TYPO_METRICS`).
   - All 32 Block Elements (`U+2580–U+259F`) & 256 Braille Patterns (`U+2800–U+28FF`) for CLI spinners and `btop` sparklines.

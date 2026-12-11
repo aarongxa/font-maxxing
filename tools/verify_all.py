@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
+HB_SHAPE = shutil.which("hb-shape") or "/opt/homebrew/bin/hb-shape"
 
 # slug -> (expected_advance, expected_style_count)
 EXPECTED_FAMILIES: dict[str, tuple[int, int]] = {
@@ -91,6 +94,21 @@ def audit_family(slug: str, expected_adv: int, expected_styles: int) -> tuple[in
             for g in ("A", "a", "zero", "space", "LIG"):
                 if hmtx[g][0] != expected_adv:
                     errors.append(f"{ttf_path.name}: glyph {g} advance {hmtx[g][0]} != {expected_adv}")
+
+            glyph_set = set(tt.getGlyphOrder())
+            for forbidden in ("hyphen_hyphen.liga", "hyphen_hyphen_hyphen.liga"):
+                if forbidden in glyph_set:
+                    errors.append(f"{ttf_path.name}: forbidden merged-dash glyph {forbidden} still present")
+
+            if Path(HB_SHAPE).exists():
+                for sample, expected_glyphs in (("--", ["hyphen", "hyphen"]), ("---", ["hyphen", "hyphen", "hyphen"])):
+                    out = subprocess.check_output(
+                        [HB_SHAPE, "--no-positions", "--no-clusters", str(ttf_path), f"--text={sample}"],
+                        text=True,
+                    ).strip()
+                    shaped = out.strip("[]").split("|") if out.startswith("[") else []
+                    if shaped != expected_glyphs:
+                        errors.append(f"{ttf_path.name}: '{sample}' shaped as {shaped}, expected {expected_glyphs}")
 
     return checked, errors
 

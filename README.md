@@ -183,7 +183,7 @@ Click any family below to inspect its complete specimen sheet (uppercase/lowerca
   - `fonts/<slug>/dist/nerd-font/` — **Standard Nerd Font** (rich icons that scale naturally in Ghostty, Kitty, WezTerm, Alacritty, iTerm2, and VS Code).
   - `fonts/<slug>/dist/nerd-font-mono/` — **Nerd Font Mono** (`--mono`, strict single-cell icons for editors/terminals that clip wider icon glyphs).
 - **Zero-Gap Terminal/TUI Grid:** All 128 Box Drawing glyphs (including rounded `╭ ╮ ╯ ╰`), 32 Block Elements, Geometric Shapes, 256 Braille Patterns, and Powerline separators locked to exact `[-250, 950]` (`lineGap = 0`, `USE_TYPO_METRICS`).
-- **Programming Ligatures (`calt`) & Zero Alternates (`zero` / `ss01`):** 34–37 cell-preserving `LIG` spacer ligatures (`->`, `<-`, `=>`, `===`, `!==`, `<=`, `>=`, `|>`, `<|`, `:=`, `::`, `&&`, `||`, `**`, `!!`, `??`, `?.`, `//`, `/*`, `*/`, `<!--`, `...`) with divider guards keeping `====`, `----`, and `////` intact.
+- **Programming Ligatures (`calt`) & Zero Alternates (`zero` / `ss01`):** 32–35 cell-preserving `LIG` spacer ligatures (`->`, `<-`, `=>`, `===`, `!==`, `<=`, `>=`, `|>`, `<|`, `:=`, `::`, `&&`, `||`, `**`, `!!`, `??`, `?.`, `//`, `/*`, `*/`, `<!--`, `...`) with `--` and `---` intentionally kept as distinct individual dashes (never merged into an em-dash, so CLI flags like `--help` and diffs stay crisp) plus divider guards for `====`, `----`, and `////`.
 
 ---
 

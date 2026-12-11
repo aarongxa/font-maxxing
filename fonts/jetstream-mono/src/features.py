@@ -18,10 +18,6 @@ LIGATURE_SPECS: list[tuple[tuple[str, ...], str, list[str]]] = [
     (("less", "equal", "equal"), "less_equal_equal.liga", ["ignore sub less' equal equal equal;"]),
     (("colon", "colon", "equal"), "colon_colon_equal.liga", ["ignore sub colon colon' colon equal;", "ignore sub colon' colon equal equal;"]),
     (("period", "period", "period"), "period_period_period.liga", ["ignore sub period period' period period;", "ignore sub period' period period period;"]),
-    (("hyphen", "hyphen", "hyphen"), "hyphen_hyphen_hyphen.liga", [
-        "ignore sub hyphen hyphen' hyphen hyphen;", "ignore sub hyphen' hyphen hyphen hyphen;",
-        "ignore sub hyphen' hyphen hyphen greater;", "ignore sub less hyphen' hyphen hyphen;",
-    ]),
     (("hyphen", "greater"), "hyphen_greater.liga", ["ignore sub hyphen hyphen' greater;", "ignore sub hyphen' greater greater;"]),
     (("less", "hyphen"), "less_hyphen.liga", ["ignore sub less less' hyphen;", "ignore sub less' hyphen hyphen;"]),
     (("equal", "greater"), "equal_greater.liga", ["ignore sub equal equal' greater;", "ignore sub equal' greater greater;"]),
@@ -40,10 +36,6 @@ LIGATURE_SPECS: list[tuple[tuple[str, ...], str, list[str]]] = [
     (("less", "less"), "less_less.liga", ["ignore sub less less' less;", "ignore sub less' less less;"]),
     (("greater", "greater"), "greater_greater.liga", ["ignore sub greater greater' greater;", "ignore sub greater' greater greater;"]),
     (("plus", "plus"), "plus_plus.liga", ["ignore sub plus plus' plus;", "ignore sub plus' plus plus;"]),
-    (("hyphen", "hyphen"), "hyphen_hyphen.liga", [
-        "ignore sub hyphen hyphen' hyphen;", "ignore sub hyphen' hyphen hyphen;",
-        "ignore sub less hyphen' hyphen;", "ignore sub hyphen' hyphen greater;",
-    ]),
     (("slash", "slash"), "slash_slash.liga", ["ignore sub slash slash' slash;", "ignore sub slash' slash slash;"]),
     (("slash", "asterisk"), "slash_asterisk.liga", ["ignore sub slash' asterisk slash;", "ignore sub slash slash' asterisk;"]),
     (("asterisk", "slash"), "asterisk_slash.liga", ["ignore sub slash asterisk' slash;", "ignore sub asterisk' slash slash;"]),

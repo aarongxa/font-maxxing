@@ -1,4 +1,4 @@
-"""37 programming ligatures (calt) scaled cleanly to any advance width (500u .. 640u)."""
+"""35 programming ligatures (calt) scaled cleanly to any advance width (470u .. 720u)."""
 
 from __future__ import annotations
 
@@ -145,11 +145,9 @@ def build_all_ligatures(s: StyleConfig) -> dict[str, pathops.Path]:
     gg1 = G.stroke_mono(G.polyline([(W2 - 152.0 * sx - ch_w, OP_Y + ch_h), (W2 - 152.0 * sx, OP_Y), (W2 - 152.0 * sx - ch_w, OP_Y - ch_h)]), t, cap=_cap(s), join=_join(s), miter_limit=6.0)
     ligs["greater_greater.liga"] = _shift_for_slots(G.union_all([gg1, G.translate(gg1, -476.0 * sx, 0.0)]), 2, s)
 
-    # ++ -- ---
+    # ++ (Note: -- and --- intentionally remain distinct dashes, never joined into an em-dash)
     p1x, p2x = W2 * 0.5 - 235.0 * sx, W2 * 0.5 + 235.0 * sx
     ligs["plus_plus.liga"] = _shift_for_slots(G.union_all([G.bar(106.0 * sx, W2 - 106.0 * sx, OP_Y, t, rounded=rd), G.stem(p1x, OP_Y - 208.0, OP_Y + 208.0, t, rounded=rd), G.stem(p2x, OP_Y - 208.0, OP_Y + 208.0, t, rounded=rd)]), 2, s)
-    ligs["hyphen_hyphen.liga"] = _shift_for_slots(G.bar(84.0 * sx, W2 - 84.0 * sx, OP_Y, t, rounded=rd), 2, s)
-    ligs["hyphen_hyphen_hyphen.liga"] = _shift_for_slots(G.bar(76.0 * sx, W3 - 76.0 * sx, OP_Y, t, rounded=rd), 3, s)
 
     # Comments // /* */ <!--
     sl_base = G.diag_bar(0.0, -135.0, 390.0 * sx, 765.0, s.sd * 0.94, "horizontal")

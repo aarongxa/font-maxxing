@@ -11,7 +11,7 @@ A coding and terminal monospace typeface engineered to stay **extremely close to
   - **Center-dotted round zero (`0`) default**, with **slashed zero** via `+zero` / `+ss01`
   - Curved-foot `l` and `t`, clean single-story `g`, double-story `a`, straighter-spined `6`/`9`, clean angled `7` (no left hook), deep-V `M`, tall-apex `W`/`w`, and high-set 5-pointed `*`
   - **True 9° italics** with single-story italic `a` and descender-tailed italic `f`
-- **37 Programming Ligatures (`calt`)**: Includes JetBrains Mono's signature **parallel-slanted `<=` and `>=`**, plus `->`, `<-`, `=>`, `-->`, `<--`, `<->`, `<=>`, `==>`, `<==`, `==`, `===`, `!=`, `!==`, `~=`, `|>`, `<|`, `::`, `:=`, `::=`, `<<`, `>>`, `++`, `--`, `---`, `&&`, `||`, `**`, `!!`, `//`, `/*`, `*/`, `<!--`, `...`, `??`, `?.` (with divider guards for `====`, `----`, `////`).
+- **35 Programming Ligatures (`calt`)**: Includes JetBrains Mono's signature **parallel-slanted `<=` and `>=`**, plus `->`, `<-`, `=>`, `-->`, `<--`, `<->`, `<=>`, `==>`, `<==`, `==`, `===`, `!=`, `!==`, `~=`, `|>`, `<|`, `::`, `:=`, `::=`, `<<`, `>>`, `++`, `&&`, `||`, `**`, `!!`, `//`, `/*`, `*/`, `<!--`, `...`, `??`, `?.` (`--` and `---` stay distinct dashes; divider guards for `====`, `----`, `////`).
 - **6 Styles × 3 Formats (`TTF`, `OTF`, `WOFF2`)**: `Regular` (400), `Medium` (500), `Bold` (700), `Italic`, `Medium Italic`, and `Bold Italic`.
 - **Complete `600 × 1200` Terminal / TUI Suite (`663` glyphs)**: All 128 Box Drawing glyphs (including rounded `╭ ╮ ╯ ╰`), 32 Block Elements, Geometric Shapes, 256 Braille Patterns, and Powerline symbols (`          –`) locked to `[-250, 950]` (`lineGap = 0`, `USE_TYPO_METRICS`).
 
